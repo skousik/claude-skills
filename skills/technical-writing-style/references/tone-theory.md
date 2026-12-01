@@ -1,7 +1,7 @@
 # Tone profile: theory papers
 
 Use this profile when the paper's argument rests on a formulation, guarantee, or analysis, and the experiments validate it (safety filters, reachability, game-theoretic planning, certificates, identifiability, convergence).
-The voice is modeled mainly on papers by Fisac, Fridovich-Keil, Bansal, and Pavone, then pulled about a third of the way toward the ICRA 2024–26 award finalists.
+The prose voice is the author's own, described in *The voice* in SKILL.md. The section templates below come from papers by Fisac, Fridovich-Keil, Bansal, and Pavone and from the ICRA 2024–26 award finalists; the numeric bands are set so that the author's own pre-2023 papers (five papers, about 22,700 words) raise few flags.
 The templates below are sentence *shapes*; do not reuse their wording verbatim.
 
 ## Targets
@@ -11,21 +11,24 @@ Rates are per 1,000 words of main-body prose, which is about one page of a two-c
 
 | Feature | Aim (per page) | Flag above / below |
 |---|---|---|
-| Mean sentence length | ~20 words | outside 18–25 |
-| Sentences > 35 words | ~9% | outside 4–16% |
-| Sentences < 12 words | ~20% | below 15% |
+| Mean sentence length | ~20 words | outside 17–24 |
+| Sentences > 35 words | ~8%, mostly in narrative prose | outside 3–14% |
+| Sentences < 12 words | ~20% | below 12% |
 | Paragraph length | ~85 words (about 4 sentences) | outside 60–115 |
 | "our" | ~2 | above 4 |
 | "our approach/method/framework" | almost never | above 0.5 |
 | Passive constructions | ~1 per 5 sentences, where the agent is irrelevant | above 12.5 |
 | Promotional words (novel, significantly, state-of-the-art, crucial, …) | ~1 | above 1.5 |
 | "challenge(s)/challenging" | ~1 every 3 pages | above 0.75 |
-| "to address/tackle/overcome/bridge" | rarely | above 0.25 |
+| "to address/tackle/overcome/bridge" | rarely, and only after the issue is stated concretely | above 0.6 |
 | "In this paper/work" | ~1 every 3 pages | above 0.6 |
-| "However" | ≤ 1, for genuine reversals | above 1.0 |
-| "Moreover/Furthermore/Additionally" | ≤ 1 every 2 pages | above 0.9 |
+| "However" | ~1, for genuine reversals | above 1.6 |
+| "Moreover/Furthermore/Additionally" | ~1 every 2 pages | above 1.5 |
 | Semicolons | ~2 | below 0.5 |
-| Colons | only before displays, lists introduced by a full sentence, and caption panel labels; no mid-sentence elaboration colons | above 12 (mid-sentence colons are listed as hints) |
+| Colons | before displays, lists, and elaborations | above 12 |
+| Reason openers ("In other words", "This means", "This is because", "Note that", "Recall", "For example", "To see why") | ~2 | below 0.8 |
+| Chained connectives ("; thus,", "; therefore,", "Consequently,", "As a result,") | rarely | above 0.6 |
+| "respectively" | rarely; one condition per sentence | above 0.6 |
 | Em-dashes | none | any |
 | Theorem-like environments in the main text | ~4–5 | not flagged |
 | Displayed equations in the main text | ~15 | not flagged |
@@ -35,7 +38,7 @@ A paper that passes every band can still read badly; one or two flags on a stron
 
 ## Abstract
 
-Write about 6–8 sentences and 160–210 words, with no hedges and no experimental numbers (numbers first appear in the experiments):
+Write about 6–8 sentences and 160–210 words, with no hedges on the paper's own results and no experimental numbers (numbers first appear in the experiments):
 
 1. The setting.
 2. What existing approaches cannot certify, decide, or compute.
@@ -79,7 +82,7 @@ Either form is fine:
   Shape: *We first characterize [set] on which [property] holds, and then bound [error] outside it.*
 - **After the proof,** add one of: a remark interpreting the result, a corollary that specializes it, or a short practical note on how its constants are obtained (e.g. a paragraph led by **Offline construction.**).
 - **After a group of results,** close with one sentence on what they establish together: *Together, these results certify [guarantee] whenever [condition].*
-- Keep logical connectives that carry inference ("thus", "therefore", "hence", "in particular"); they are the most common transitions in the target papers, about twice as frequent as in systems papers.
+- Keep logical connectives that carry inference ("thus", "therefore", "hence", "in particular") at the start of a sentence or after a comma; do not chain clause after clause with "; thus," (see *A claim, then its reason* in SKILL.md).
 
 ## Experiments
 

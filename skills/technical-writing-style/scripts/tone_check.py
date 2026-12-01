@@ -9,27 +9,31 @@ Rates on fewer than ~1,500 words are noisy; treat a single flag on a short excer
 import argparse, re, statistics as st, sys
 from pathlib import Path
 
-# Bands blend per-paper quartiles: 2/3 hand-picked author papers + 1/3 ICRA 2024-26 finalists.
+# Bands: the sentence-rhythm and connective bands follow the author's own pre-2023 papers (five papers, about
+# 22,700 words; see "The voice" in SKILL.md); the rest blend per-paper quartiles of 2/3 hand-picked author papers
+# + 1/3 ICRA 2024-26 finalists.
 # One-sided ceilings sit near the blended 75th percentile and floors near the blended 25th;
 # two-sided bands (sentence and paragraph length, punctuation caps) are wider. On the calibration
 # corpus, author papers median 2 (systems) / 3 (theory) flags; ICRA papers 7 / 5 (see references/tone-*.md).
 # Each entry is (low, high); None means unbounded on that side.
 TARGETS = {
     "theory": {
-        "sent_mean": (18, 25), "pct_sent_gt35": (4, 16), "pct_sent_lt12": (15, None), "para_words": (60, 115),
+        "sent_mean": (17, 24), "pct_sent_gt35": (3, 14), "pct_sent_lt12": (12, None), "para_words": (60, 115),
         "our_per_k": (None, 4.0), "our_method_per_k": (None, 0.5), "passive_per_k": (None, 12.5),
-        "promo_per_k": (None, 1.5), "challenge_per_k": (None, 0.75), "to_address_per_k": (None, 0.25),
-        "in_this_paper_per_k": (None, 0.6), "however_per_k": (None, 1.0), "moreover_per_k": (None, 0.9),
-        "semicolon_per_k": (0.5, 6.0), "colon_per_k": (None, 12.0),  # no colon floor: mid-sentence colons are discouraged (group 15)
-        "emdash_per_k": (None, 0),  # banned (SKILL.md group 10)
+        "promo_per_k": (None, 1.5), "challenge_per_k": (None, 0.75), "to_address_per_k": (None, 0.6),
+        "in_this_paper_per_k": (None, 0.6), "however_per_k": (None, 1.6), "moreover_per_k": (None, 1.5),
+        "semicolon_per_k": (0.5, 6.0), "colon_per_k": (None, 12.0),
+        "reason_per_k": (0.8, None), "chain_per_k": (None, 0.6), "respectively_per_k": (None, 0.6),
+        "emdash_per_k": (None, 0),  # the one hard ban in SKILL.md
     },
     "systems": {
-        "sent_mean": (18, 25), "pct_sent_gt35": (4, 16), "pct_sent_lt12": (12, None), "para_words": (65, 115),
+        "sent_mean": (17, 24), "pct_sent_gt35": (3, 14), "pct_sent_lt12": (12, None), "para_words": (65, 115),
         "our_per_k": (None, 4.5), "our_method_per_k": (None, 1.0), "passive_per_k": (None, 9.5),
-        "promo_per_k": (None, 3.0), "challenge_per_k": (None, 1.0), "to_address_per_k": (None, 0.35),
-        "in_this_paper_per_k": (None, 0.5), "however_per_k": (None, 1.0), "moreover_per_k": (None, 0.75),
-        "semicolon_per_k": (0.75, 6.0), "colon_per_k": (None, 12.0),  # no colon floor (group 15)
-        "emdash_per_k": (None, 0),  # banned (SKILL.md group 10)
+        "promo_per_k": (None, 3.0), "challenge_per_k": (None, 1.0), "to_address_per_k": (None, 0.6),
+        "in_this_paper_per_k": (None, 0.5), "however_per_k": (None, 1.6), "moreover_per_k": (None, 1.5),
+        "semicolon_per_k": (0.75, 6.0), "colon_per_k": (None, 12.0),
+        "reason_per_k": (0.8, None), "chain_per_k": (None, 0.6), "respectively_per_k": (None, 0.6),
+        "emdash_per_k": (None, 0),  # the one hard ban in SKILL.md
     },
 }
 LABELS = {
@@ -41,6 +45,8 @@ LABELS = {
     "in_this_paper_per_k": '"in this paper/work"', "however_per_k": '"However"',
     "moreover_per_k": '"Moreover/Furthermore/Additionally/In addition"', "semicolon_per_k": "semicolons",
     "colon_per_k": "colons", "emdash_per_k": "em-dashes",
+    "reason_per_k": 'reason openers ("In other words", "This means", ...)',
+    "chain_per_k": 'chained connectives ("; thus,", "Consequently,")', "respectively_per_k": '"respectively"',
 }
 PATTERNS = {
     "our_per_k": (r"\bour\b", re.I),
@@ -55,28 +61,38 @@ PATTERNS = {
     "however_per_k": (r"\bHowever\b", 0),
     "moreover_per_k": (r"\b(Moreover|Furthermore|Additionally|In addition)\b", 0),
     "semicolon_per_k": (r";", 0), "colon_per_k": (r":", 0), "emdash_per_k": (r"EMDASH", 0),
+    # a claim, then its reason: the openers the author uses to give a reason, restatement, or gloss in the next sentence
+    "reason_per_k": (r"\b(In other words|This means|This is because|That is,|To see why|To build intuition|Note,|Note that|Recall|For example|For instance)\b", 0),
+    # consequences chained onto a clause instead of given their own sentence
+    "chain_per_k": (r";\s*(thus|therefore|consequently|hence)\b|\b(Consequently|As a result),", 0),
+    "respectively_per_k": (r"\brespectively\b", re.I),
 }
 FLAG_WORDS = r"\b(clearly|obviously|novel|state-of-the-art|SOTA|significantly|seamless(?:ly)?|unprecedented|remarkabl[ey]|paves? the way|To address this challenge)\b"
-# AI-like patterns, numbered as in the "Don't write like AI!" list in SKILL.md.
+# Patterns to steer away from, numbered as in that list in SKILL.md. All are hints except em-dashes.
 AI_PATTERNS = {
-    "1 AI vocabulary": r"\b(delv(?:e|es|ed|ing)|leverag(?:e|es|ed|ing)|utiliz(?:e|es|ed|ing|ation)|harness(?:es|ed|ing)?"
+    "1 promotional or stock vocabulary": r"\b(delv(?:e|es|ed|ing)|leverag(?:e|es|ed|ing)|utiliz(?:e|es|ed|ing|ation)|harness(?:es|ed|ing)?"
                        r"|underscor(?:e|es|ed|ing)|pivotal|paramount|intricate|nuanced|landscape|realm|tapestry|holistic(?:ally)?"
                        r"|foster(?:s|ed|ing)?|showcas(?:e|es|ed|ing)|streamlin(?:e|es|ed|ing)|a testament to"
                        r"|plays? an? (?:crucial|pivotal|key|vital|critical) role)\b",
-    "3 trailing significance clause": r",\s+(highlighting|underscoring|demonstrating|showcasing|ensuring|emphasizing|paving)\b",
-    "6 announcing instead of saying": r"\b(it is worth (noting|mentioning)|it is important to (note|emphasize|highlight)|interestingly|notably)\b",
+    "2 significance tacked on": r",\s+(highlighting|underscoring|demonstrating|showcasing|ensuring|emphasizing|paving)\b",
+    "3 plain-word verb for a technical object": r"\b(?:density|model|constraint|cost|state|set|bound|mixture|support|zonotope|controller|filter)s? "
+                       r"(?:says?|tells?) |\bwritten down\b|\bgives? up\b",
+    "5 formula sentence": r"\bH\d+ (?:therefore |thus )?holds\b|\bThese results support H\d|\bfor a practitioner\b"
+                       r"|\b(?:is|are|was|were) the (?:\w+ ){0,2}?\w+ that (?:the|a|an|its|their|each|every|our|we|it|they|this|these|one)\b",
+    "6 rhetorical balance": r"\bnot only\b.{0,80}\bbut also\b|\bwhich is what\b.{0,80}\bwhich is what\b",
+    "7 announcing": r"\b(it is worth (noting|mentioning)|it is important to (note|emphasize|highlight))\b",
     "8 stacked hedge": r"\b(may|might|could|can) (potentially|possibly|perhaps|conceivably)\b",
-    "12 vague attribution": r"\b(studies have (shown|demonstrated|found)|researchers have|it is (widely|well|commonly) (known|accepted|recognized)"
-                            r"|has been (widely|extensively) (studied|explored))\b",
-    # 15: a colon inside a sentence, unless it introduces a display or a list item, or follows "as follows"
-    "15 mid-sentence colon": r"(?<!follows)(?<!following):\s+(?!DISPLAYMATH|ITEM)\S",
-    "16 AI-coded verb (survive; gauge for a check; charge/absorb for an operation)":
+    "9 metaphorical verb for an operation (survive; gauge for a check; charge/absorb)":
         r"\bsurviv(?:e|es|ed|ing)\b|\bgaug(?:e|es|ed|ing)\b|\bcharg(?:e|es|ed|ing)\b|\babsorb(?:s|ed|ing)?\b",
-    # 19: "X is the Y that Z verbs", an object relative clause after a copula (hint; one is fine, several are not)
-    "19 'is the Y that Z verbs'": r"\b(?:is|are|was|were) the (?:\w+ ){0,2}?\w+ that (?:the|a|an|its|their|each|every|our|we|it|they|this|these|one)\b",
-    "18 author name as subject": r"(?-i:\b[A-Z][a-z]+(?: et al\.| and [A-Z][a-z]+)?\s*\[CITE\]\s+(?:propos|present|introduc|show|develop|extend|stud|consider|use)\w*)",
+    "11 vague attribution": r"\b(studies have (shown|demonstrated|found)|researchers have|it is (widely|well|commonly) (known|accepted|recognized)"
+                            r"|has been (widely|extensively) (studied|explored))\b",
+    "11 author name as subject": r"(?-i:\b[A-Z][a-z]+(?: et al\.| and [A-Z][a-z]+)?\s*\[CITE\]\s+(?:propos|present|introduc|show|develop|extend|stud|consider|use)\w*)",
 }
-# 17: headers phrased as questions or as vague single words
+# A definition, assumption, or result block should be followed at once by a one-sentence gloss ("In other words, ...").
+BLOCK_END = re.compile(r"\\end\{(definition|assumption|theorem|lemma|proposition|corollary)\}")
+GLOSS_START = re.compile(r"\s*(\\noindent\b|\\begin\{proof\}|In other words|Note|That is|For example|For instance|To build intuition"
+                         r"|To see why|This means|Intuitively|Roughly speaking|Recall)")
+# 12: headers phrased as questions or as vague single words
 QUESTION_HEADER = re.compile(r"\\(?:(?:sub)*section|paragraph)\*?\{((?:What|Why|How|When|Which|Does|Do|Is|Are|Can)\b[^}]*|[^}]*\?)\}")
 VAGUE_HEADER = re.compile(r"\\(?:(?:sub)*section|paragraph)\*?\{(Cost|Details|Overview|Analysis|Remarks|Miscellaneous)\}")
 
@@ -87,7 +103,7 @@ CITE_CMD = re.compile(r"\\(?:cite[tp]?|parencite|autocite)\*?(\[[^\]]*\])?(?:\[[
 BOOK_ENTRY = re.compile(r"@(?:book|mvbook)\s*\{\s*([^,\s]+)", re.I)
 
 UNICODE_IN_SOURCE = re.compile(r"[‘’“”–≤≥≠×→←≈±…·]")
-# Group 10: em-dashes are banned in any form (---, \textemdash, a literal em-dash); en-dashes (--) are fine.
+# Em-dashes are banned in any form (---, \textemdash, a literal em-dash); en-dashes (--) are fine.
 EMDASH_IN_SOURCE = re.compile(r"(?<!-)---(?!-)|\\textemdash\b|\u2014")
 
 INPUT_RE = re.compile(r"\\(?:input|include|subfile)\s*\{([^}]+)\}")
@@ -132,7 +148,7 @@ _INTRO = {"on", "in", "with", "for", "after", "before", "when", "if", "because",
 
 
 def long_noun_phrase_hints(s):
-    """Return reasons why sentence s may hide a long noun phrase (group 20)."""
+    """Return reasons why sentence s may hide a long noun phrase (pattern 10)."""
     out = []
     w = re.findall(r"MATHX|\[CITE\]|REF|[A-Za-z][A-Za-z'-]*|\d+(?:\.\d+)?|[,;:.]", s)
     low = [x.lower() for x in w]
@@ -301,38 +317,46 @@ def main():
     ai_hits = []
     for s in sents:
         for reason in long_noun_phrase_hints(s):
-            ai_hits.append(("20 long noun phrase (hint): " + reason, s))
+            ai_hits.append(("10 long noun phrase: " + reason, s))
         for name, pat in AI_PATTERNS.items():
-            if re.search(pat, s, re.I) and not (name.startswith("12") and "[CITE]" in s):
+            if re.search(pat, s, re.I) and not (name.startswith("11 vague") and "[CITE]" in s):
                 ai_hits.append((name, s))
     # 17: header levels, \\paragraph directly under a \\section that has no \\subsection
     full = re.sub(r"(?<!\\)%.*", "", inline(main_tex, root))
     for chunk in re.split(r"\\section\*?\s*(?:\[[^\]]*\])?\s*\{", full)[1:]:
         title = chunk.split("}", 1)[0]
         if "\\subsection" not in chunk and "\\paragraph" in chunk:
-            ai_hits.append(("17 header level", f"\\paragraph under \\section{{{title}}} without subsections; use \\subsubsection*"))
+            ai_hits.append(("12 header level", f"\\paragraph under \\section{{{title}}} without subsections; use \\subsubsection*"))
     files = [main_tex] if Path(a.target).is_file() else sorted(Path(a.target).rglob("*.tex"))
     books = set()
     for b in Path(root).rglob("*.bib"):
         books |= set(BOOK_ENTRY.findall(b.read_text(errors="ignore")))
     for f in files:
+        src = [re.sub(r"(?<!\\)%.*", "", l) for l in f.read_text(errors="ignore").splitlines()]
+        for i, line in enumerate(src):
+            m = BLOCK_END.search(line)
+            if m:
+                rest = line[m.end():].strip() or next((l for l in src[i + 1:i + 6] if l.strip()), "")
+                if not GLOSS_START.match(rest):
+                    ai_hits.append(("no gloss after a " + m.group(1), f"{f.name}:{i + 1}: next: {rest.strip()[:90]}"))
         for i, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
             line = re.sub(r"(?<!\\)%.*", "", line)
             if EMDASH_IN_SOURCE.search(line):
-                ai_hits.append(("10 em-dash", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("em-dash (rewrite)", f"{f.name}:{i}: {line.strip()}"))
             if UNICODE_IN_SOURCE.search(line):
-                ai_hits.append(("14 unicode in source", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("LaTeX unicode in source", f"{f.name}:{i}: {line.strip()}"))
             if QUESTION_HEADER.search(line) or VAGUE_HEADER.search(line):
-                ai_hits.append(("17 question or vague header", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("12 question or vague header", f"{f.name}:{i}: {line.strip()}"))
             if UNNUMBERED_DISPLAY.search(line):
                 ai_hits.append(("LaTeX unnumbered display; use align", f"{f.name}:{i}: {line.strip()}"))
             for opt, keys in CITE_CMD.findall(line):
                 whole = [k.strip() for k in keys.split(",") if k.strip() in books]
                 if whole and not opt:
                     ai_hits.append(("whole-book citation; cite a section or theorem", f"{f.name}:{i}: {', '.join(whole)}"))
-    print(f"\n{len(ai_hits)} AI-like pattern hit(s) (see \"Don't write like AI!\" in SKILL.md).")
+    print(f"\n{len(ai_hits)} hint(s) (see \"Patterns to steer away from\" and \"The voice\" in SKILL.md; only em-dashes must be rewritten).")
     for name, s in ai_hits[:80]:
-        print(f"  [{name}] {re.sub(r'\s+', ' ', s)[:180]}")
+        flat = re.sub(r"\s+", " ", s)[:180]
+        print(f"  [{name}] {flat}")
 
 
 if __name__ == "__main__":
