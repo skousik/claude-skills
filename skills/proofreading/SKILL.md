@@ -617,7 +617,7 @@ Flag the following as `[WARN]`:
 **Overused or inflated vocabulary** — replace with simpler alternatives:
 `utilize` (→ use), `emerges`, `pioneered`, `encompass`, `poised to become`, `paramount`, `harbor`, `foster`
 
-The house list of AI-coded vocabulary and sentence patterns (e.g., "survives", "gauge" for a check, author names as subjects, metaphorical verbs, repeated "X is the Y that Z verbs", an ambiguous "it", ", and" joining unrelated thoughts) lives in technical-writing-style and is checked in Check 7.
+The house description of the voice and its list of patterns to steer away from (e.g., clipped plain-word prose, chained "; thus," connectives, formula sentences, metaphorical verbs, author names as subjects, an ambiguous "it", ", and" joining unrelated thoughts) live in technical-writing-style and are checked in Check 7.
 
 **Imprecise word choices** — flag the following specific substitutions as `[WARN]`:
 - `calculation` in a mathematical or algorithmic context → prefer `computation`. "Calculation" implies arithmetic; "computation" covers algorithmic processing.
@@ -742,8 +742,8 @@ Plurals of abbreviations are formed by appending a lowercase `s` directly: `NNs`
 **Goal**: Check the draft against the rules of the `technical-writing-style` skill, which Checks 1–6 do not restate.
 
 1. **Load the rules.** Load the `technical-writing-style` skill (or read its `SKILL.md`), and any project style guide it tells you to look for. Pick its tone profile (theory or systems) for the paper or section.
-2. **Run the tone checker.** For a draft of about 1,500 words or more, run `python3 <technical-writing-style>/scripts/tone_check.py <paper> --profile <theory|systems>`. Turn each flag into a finding: `[ERROR]` for an em-dash or Unicode in LaTeX source, `[WARN]` for the other AI-pattern groups, `[INFO]` for the hints (colons, gauge, question headers, author names), which may be legitimate. `[HARD]`
-3. **Walk the rules the script cannot see.** Go through the skill's "Don't write like AI" list, its LaTeX source conventions, its document architecture (experiments structure included), and its **Final pass checklist**. Report each violated item as a finding with file, line, the snippet, the rule's name (e.g., "TWS: ', and' between unrelated thoughts"), and a concrete fix. `[MIX]`
+2. **Run the tone checker.** For a draft of about 1,500 words or more, run `python3 <technical-writing-style>/scripts/tone_check.py <paper> --profile <theory|systems>`. Turn each flag into a finding: `[ERROR]` for an em-dash or Unicode in LaTeX source, `[WARN]` for a metric outside its band (sentence rhythm, reason openers, chained connectives), and `[INFO]` for the pattern hints (formula sentences, gauge, question headers, author names, a block without a gloss), which are discouraged, not banned, and may be legitimate where they help the flow. `[HARD]`
+3. **Walk the rules the script cannot see.** Read the draft against the skill's "The voice" section (rhythm, a claim then its reason, named subjects, glosses after definitions, counts-first results, limitations stated once), go through its "Patterns to steer away from" list (only em-dashes are a hard rule; report the others as `[INFO]` unless they pile up), its LaTeX source conventions, its document architecture (experiments structure included), and its **Final pass checklist**. Report each violated item as a finding with file, line, the snippet, the rule's name (e.g., "TWS: ', and' between unrelated thoughts"), and a concrete fix. `[MIX]`
 4. **Do not double-report.** Skip a finding that Checks 1–6 already report; cite the rule there instead.
 
 Severity: `[ERROR]` for a broken source convention that changes what a reader can do (unnumbered display, `\ref` or `\eqref` instead of `\Cref`, a label with a space after a comma in a multi-label reference, an em-dash); `[WARN]` for prose and structure rules; `[INFO]` for stated preferences.

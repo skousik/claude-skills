@@ -1,7 +1,7 @@
 # Tone profile: systems papers
 
 Use this profile when the paper's argument rests on a working method, system, dataset, or study evaluated empirically (robot learning, VLA deployment, manipulation pipelines, teleoperation, planners judged by experiments).
-The voice is modeled mainly on papers by Bajcsy, Bansal, Sinha, Xu, Shi, Garg, and Pavone, then pulled about a third of the way toward the ICRA 2024–26 award finalists.
+The prose voice is the author's own, described in *The voice* in SKILL.md. The section templates below come from papers by Bajcsy, Bansal, Sinha, Xu, Shi, Garg, and Pavone and from the ICRA 2024–26 award finalists; the numeric bands are set so that the author's own pre-2023 papers (five papers, about 22,700 words) raise few flags.
 The templates below are sentence *shapes*; do not reuse their wording verbatim.
 
 ## Targets
@@ -11,21 +11,24 @@ Rates are per 1,000 words of main-body prose, which is about one page of a two-c
 
 | Feature | Aim (per page) | Flag above / below |
 |---|---|---|
-| Mean sentence length | ~21 words | outside 18–25 |
-| Sentences > 35 words | ~9% | outside 4–16% |
-| Sentences < 12 words | ~17% | below 12% |
+| Mean sentence length | ~20 words | outside 17–24 |
+| Sentences > 35 words | ~8%, mostly in narrative prose | outside 3–14% |
+| Sentences < 12 words | ~20% | below 12% |
 | Paragraph length | ~90 words (about 4 sentences) | outside 65–115 |
 | "our" | ~3 | above 4.5 |
 | "our approach/method/framework/system" | ~1 every 2 pages | above 1.0 |
 | Passive constructions | ~1 per 6 sentences, where the agent is irrelevant | above 9.5 |
 | Promotional words (novel, significantly, state-of-the-art, crucial, …) | ~1–2 | above 3.0 |
 | "challenge(s)/challenging" | ≤ 1 every 2 pages | above 1.0 |
-| "to address/tackle/overcome/bridge" | ~1 every 5 pages | above 0.35 |
+| "to address/tackle/overcome/bridge" | rarely, and only after the issue is stated concretely | above 0.6 |
 | "In this paper/work" | ~1 every 3 pages | above 0.5 |
-| "However" | ≤ 1, for genuine reversals | above 1.0 |
-| "Moreover/Furthermore/Additionally" | ~1 every 2 pages | above 0.75 |
+| "However" | ~1, for genuine reversals | above 1.6 |
+| "Moreover/Furthermore/Additionally" | ~1 every 2 pages | above 1.5 |
 | Semicolons | ~1–2 | below 0.75 |
-| Colons | only before displays, lists introduced by a full sentence, and caption panel labels; no mid-sentence elaboration colons | above 12 (mid-sentence colons are listed as hints) |
+| Colons | before displays, lists, and elaborations | above 12 |
+| Reason openers ("In other words", "This means", "This is because", "Note that", "Recall", "For example", "To see why") | ~2 | below 0.8 |
+| Chained connectives ("; thus,", "; therefore,", "Consequently,", "As a result,") | rarely | above 0.6 |
+| "respectively" | rarely; one condition per sentence | above 0.6 |
 | Em-dashes | none | any |
 
 The numbers are a sanity check after drafting, not a goal to optimize sentence by sentence.
@@ -35,7 +38,7 @@ A paper that passes every band can still read badly; one or two flags on a stron
 
 Write about 8 sentences and 180–200 words:
 
-1. The capability the field now has.
+1. What the system must do, with a concrete example, or the capability the field now has.
 2. The specific failure or brittleness that remains.
 3. Why the obvious fix is inadequate.
 4. *We introduce [name], which [mechanism].*
@@ -57,7 +60,7 @@ Systems-specific points:
 
 ## Contributions
 
-Use either a **Contributions.** (or **Statement of Contributions.**) paragraph with (i), (ii), (iii), or a list with an inline bold label and one sentence per item.
+Use either a **Contributions.** (or **Statement of Contributions.**) paragraph with (i), (ii), (iii), or a list with an inline bold label and one to two sentences per item.
 
 - The first item is often the **problem formulation**: *We formulate [deployment problem] as [scheduling / filtering / data-valuation] problem.*
   Treat the framing as a contribution when the framing is what makes the method possible.
@@ -67,7 +70,7 @@ Use either a **Contributions.** (or **Statement of Contributions.**) paragraph w
 
 ## Section architecture
 
-- Headings may state findings when the section establishes one claim: "[Name] Matches Continuous Action Heads with Discrete Tokens", "Why Success Rate Misses [effect]".
+- Headings may state findings when the section establishes one claim: "[Name] Matches Continuous Action Heads with Discrete Tokens", "Success Rate Misses [effect]".
   Keep plain headings ("Experimental Setup") for sections that only describe.
 - Typical order: Introduction; Related Work; Problem Formulation; Method; Experiments (questions, then setup, then one subsection per question); Limitations; Conclusion.
 
