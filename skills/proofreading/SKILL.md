@@ -148,6 +148,7 @@ If the paper has a dedicated problem statement section or subsection:
 
 Motivation — establishing why the problem matters, why existing approaches fall short, or why the task is challenging — belongs exclusively in the introduction (and, briefly, the related work gap statement). Method sections must describe *what* the approach does and *how* it works, not re-argue *why* the problem is worth solving.
 Flag motivational content in the methodology section(s) and experiment/result section(s):
+Opening an experiment subsection with the question it answers ("Can the controller work from a camera?") is not problem motivation and is not flagged; technical-writing-style asks for it ("Choosing the story").
 
 - `[ERROR]` if a method paragraph opens with a sentence that re-states the problem motivation from the introduction (e.g., "Ensuring safety is critical in human-robot interaction because...", "Existing methods fail to handle..."). `[VIBE]`
 - `[ERROR]` if a method paragraph introduces new motivation not present in the introduction — a reason the problem is hard or important that was not established earlier (e.g., "Another challenge is that sensors are noisy, which makes..."). `[VIBE]`
@@ -198,6 +199,16 @@ A non-sequitur is a sentence that does not follow from what the reader has seen 
 4. **Suggest the smallest fix.** Prefer adding the missing clause or reason, renaming the referent, or cutting the stale clause over restructuring. When a fix changes what a sentence claims, check the claim against the derivation, data, or code first.
 
 Report each finding as: location (file, line, section), the quoted sentence, one sentence on the step the reader is missing, and a concrete rewrite. Rank them from clear non-sequiturs (misdescribing lead-ins, stale reasons, missing setup) to harder-to-follow links. In interactive mode, or when the user asks to decide one by one, present them as "N of total" and collect every answer before applying any edit.
+
+#### 1.13 Check the story
+
+technical-writing-style states the rules ("Choosing the story"); this check audits them.
+
+- `[WARN]` if the abstract, the last paragraph of the introduction, and the first sentence of the conclusion state different main claims. `[VIBE]`
+- `[WARN]` if a result in the body cuts against the main claim and the claim is not narrowed to match it. `[VIBE]`
+- `[WARN]` if a contribution has no hypothesis or research question testing it, or a hypothesis serves no contribution. `[MIX]`
+- `[WARN]` if a results table mixes ablations of the method with baselines without marking them apart, or names a baseline after a method it does not fully implement. `[VIBE]`
+- `[INFO]` if an experiment subsection does not open with the question it answers. `[VIBE]`
 
 ### Check 2: Math Symbols and Notation
 
