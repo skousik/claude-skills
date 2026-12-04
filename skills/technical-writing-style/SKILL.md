@@ -28,9 +28,17 @@ One such sentence per idea is enough; when every paragraph has one, vary the con
 
 **Named subjects.** The method has a name, and the name is the subject of sentences about what the method does ("RTD begins …", "ARMTD intersects …").
 "We" is the subject for what the authors did, chose, or observed.
-Use the name the paper already has; do not coin names for the method's parts, and do not fall back on "our method" or "the proposed approach" more than about once every two pages.
+Use the name the paper already has; do not coin names for the method's parts, and do not fall back on "our method" or "the proposed approach" as a substitute for the name more than about once every two pages ("our method" as the doer of an action is fine; see *Who does what*).
 Technical objects take technical verbs: a density *represents* or *describes* a distribution, a constraint is *specified* or *expressed*, a model *requires* data.
 Prefer the field's term ("support", "extent", "failure data") over a plain-word paraphrase of it.
+
+**Who does what.** People and systems act; mathematical objects and concepts have properties and relations.
+Give a verb of doing, choosing, allowing, or building to "we", to the named method, or to "our method", since each of these implicitly says that we do the thing: "with a state-based model, we can build …", "we use it to ablate the bounded support", "we can allow a bounded amount of material in a constraint set", "our method adapts the number of zonotents to the material".
+A system that literally acts keeps its active verb: a controller gathers or pushes, a policy proposes, a network labels each pixel, a model predicts.
+An object or a concept takes a verb of relation, property, or change, or a plain passive: a mixture *is defined in* the workspace, a state *does not represent* individual pieces, a model *is ill-suited to* granular material, and "the material can be concentrated anywhere within the support".
+A person's verb on such a subject is agentive, and reads as loose or machine-written: a density that "places" material, a mixture that "lives in" the workspace, a state that "has no notion of" a piece, a model that "struggles", or a representation that "lets us" build something.
+When the sentence is about a function, such as a cost or a reward, keep the function as its subject and say how it behaves ("the cost decreases as mass enters the goal region or moves toward it"); "we reward …" is acceptable, but loses that the subject is the cost function.
+"Recent work turns to …" is fine, because "work" stands for its authors.
 
 **Signposts.** Tell the reader where the argument is going with ordinary phrases: "We now …", "Recall …", "Next, we …", and "First, … Second, … Third, …".
 A section may close with one sentence that hands off to the next.
@@ -42,6 +50,7 @@ The objects that are the paper's main contribution get displayed equations, so a
 Each appears about once per page in the author's papers, some a little more; use them where the logic calls for them, not as decoration at the start of every sentence.
 
 **Results.** Give the count or the number first, then the cause: "ARMTD reached 84/100 goals and had 0/100 crashes."
+Give the count itself; "a couple" and "a few" are too casual for technical writing ("at the price of 2 violations in 50 trials").
 Report one condition per sentence when the conditions matter, instead of stacking values with "respectively".
 Explain with "This is because …" when the cause is established and "We attribute this to …" when it is a hypothesis; "as expected" is fine when the result was predicted.
 Say where a baseline does better.
@@ -72,7 +81,7 @@ Do not contort a sentence to avoid one; a convoluted workaround is worse than th
 6. **Rhetorical balance for its own sake.** "not only X but also Y", "It's not X; it's Y", quotable aphorisms ("Sets bound; Gaussians weigh."), reflexive triplets ("efficient, scalable, and robust" when the paper shows one), and paired clauses that mirror each other for symmetry. Name the specific contrast and list only the properties the paper supports.
 7. **Announcing.** "It is worth noting that", "It is important to note", "Interestingly," at the start of a sentence that would stand without it. ("Note that …" after a display, and "Critically, …" for the one point a reader must not miss, are fine.)
 8. **Stacked hedges.** "may potentially", "could possibly". One hedge, attached to the specific uncertainty.
-9. **Metaphorical verbs for operations.** "the guarantee survives propagation", "the union bound charges every step", "we gauge the overlap". Say what is computed or checked ("holds through", "counts once for every step", "check").
+9. **Agentive and metaphorical verbs.** A person's verb on an object or a concept ("the density places the material", "zonotent mixtures live in the workspace", "their state has no notion of a piece", "these models struggle with …", "a state-based model lets us build …", "the cost rewards mass in the goal", "the density pays off"), and a metaphor for an operation ("the guarantee survives propagation", "the union bound charges every step", "we gauge the overlap"). Say who acts or what is computed (see *Who does what*): make "we" or the method the doer ("with a state-based model, we can build …"), or give the object a verb of relation or change ("are defined in", "does not represent", "the cost decreases as …", "holds through", "counts once for every step", "check"). Not agentive: a controller, policy, or network doing its literal job; "recent work turns to …", which is about its authors; and the field's own terms ("steer a policy", "a mixture satisfies a constraint", "material admits a representation").
 10. **Long noun phrases.** A subject or object that packs a definition or a procedure into 10 to 20 words before the verb ("the error in the mass that each density places on one side of test lines through its support is …"), or a clause used as a noun ("we judge a predictor by how well a controller that uses it does"). Give the definition or procedure its own sentence, or turn the noun back into a verb.
 11. **Author names as subjects** ("Althoff et al. propose …") and **vague attribution** ("studies have shown"). Make the method or result the subject and cite it.
 12. **Question or vague headers** ("Why Our Method?", "How It Works", "Cost") and **bullets inside an argument** that should flow as paragraphs. Name the object or the answer in the header; keep lists for contributions, hypotheses, and limitations.
@@ -278,6 +287,7 @@ Run this on any section or full draft before calling it done:
 - [ ] A Limitations section or subsection exists, with concrete items.
 - [ ] Terms are used consistently; no synonym drift; no term implies unestablished structure.
 - [ ] The method is named and is the subject of sentences about what it does, not "our method" (crediting it as ours by name is fine: "Our main contribution, probabilistic order reduction, …"); difficulties are stated as mechanisms, not as "challenges"; promotional words are rare.
+- [ ] Read each sentence's subject and verb for agentive writing: objects and concepts do not place, live, know, struggle, want, or "let us"; "we", the method, or an acting system does the doing, and a cost or reward function keeps its own verb ("decreases as …") (*Who does what*). Counts are given as numbers, not "a couple".
 - [ ] No meta-commentary, generic promises, "clearly/obviously", rhetorical questions, or repeated proof summaries.
 - [ ] No internal paths, filenames, or repository identifiers.
 - [ ] `scripts/tone_check.py` run with the right profile on drafts of ~1,500+ words; remaining flags are deliberate.

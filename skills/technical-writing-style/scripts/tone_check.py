@@ -84,6 +84,14 @@ AI_PATTERNS = {
     "8 stacked hedge": r"\b(may|might|could|can) (potentially|possibly|perhaps|conceivably)\b",
     "9 metaphorical verb for an operation (survive; gauge for a check; charge/absorb)":
         r"\bsurviv(?:e|es|ed|ing)\b|\bgaug(?:e|es|ed|ing)\b|\bcharg(?:e|es|ed|ing)\b|\babsorb(?:s|ed|ing)?\b",
+    "9 agentive verb on an object or concept (make 'we' or the method the doer, or use a verb of relation or change)":
+        r"\b(?:lets?|allows?) us\b|\b(?:lives?|living) (?:in|on)\b|\b(?:has|have|had) no notion of\b"
+        r"|\bstruggl(?:e|es|ed|ing)\b|\bpays? off\b"
+        r"|\b(?:density|densities|model|models|constraint|constraints|cost|costs|state|states|set|sets|bound|bounds|mixture|mixtures"
+        r"|support|supports|zonotope|zonotopes|zonotent|zonotents|representation|representations|method|methods|function|functions)"
+        r"(?: can| may| will| must| does not| do not| cannot)? (?:places?|puts?|knows?|wants?|tries|try|decides?|sees?|thinks?|believes?"
+        r"|understands?|cares?|rewards?|punish(?:es)?|accepts?|refuses?|chooses?|prefers?|likes?|ablates?|takes? (?:more |less )?risk)\b",
+    "results: give the count, not 'a couple' or 'a few'": r"\ba (?:couple|handful) of\b|\ba few\b",
     "11 vague attribution": r"\b(studies have (shown|demonstrated|found)|researchers have|it is (widely|well|commonly) (known|accepted|recognized)"
                             r"|has been (widely|extensively) (studied|explored))\b",
     "11 author name as subject": r"(?-i:\b[A-Z][a-z]+(?: et al\.| and [A-Z][a-z]+)?\s*\[CITE\]\s+(?:propos|present|introduc|show|develop|extend|stud|consider|use)\w*)",
