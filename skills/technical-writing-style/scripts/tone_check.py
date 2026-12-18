@@ -94,7 +94,9 @@ AI_PATTERNS = {
     "results: give the count, not 'a couple' or 'a few'": r"\ba (?:couple|handful) of\b|\ba few\b",
     "11 vague attribution": r"\b(studies have (shown|demonstrated|found)|researchers have|it is (widely|well|commonly) (known|accepted|recognized)"
                             r"|has been (widely|extensively) (studied|explored))\b",
-    "11 author name as subject": r"(?-i:\b[A-Z][a-z]+(?: et al\.| and [A-Z][a-z]+)?\s*\[CITE\]\s+(?:propos|present|introduc|show|develop|extend|stud|consider|use)\w*)",
+    "9 mental verb for a system (say what it takes in and outputs)":
+        r"\b(?:module|model|arm|robot|planner|policy|network|VLM|LLM|controller|pipeline)s?\s+(?:understand|interpret|know|think|realiz|believ)(?:s|es|ed|ing)?\b",
+    "11 author name as subject (fine for the closest work or before cutting for length)": r"(?-i:\b[A-Z][a-z]+(?: et al\.| and [A-Z][a-z]+)?\s*\[CITE\]\s+(?:propos|present|introduc|show|develop|extend|stud|consider|use)\w*)",
 }
 # A definition, assumption, or result block should be followed at once by a one-sentence gloss ("In other words, ...").
 BLOCK_END = re.compile(r"\\end\{(definition|assumption|theorem|lemma|proposition|corollary)\}")

@@ -33,6 +33,8 @@ Rates are per 1,000 words of main-body prose, which is about one page of a two-c
 | Theorem-like environments in the main text | ~4–5 | not flagged |
 | Displayed equations in the main text | ~15 | not flagged |
 
+"Our" that marks a component or idea the paper introduces, at its first mention, is encouraged (SKILL.md, *Claim our own constructions*). If those uses alone push the "our" rate past its flag, the flag is deliberate.
+
 The numbers are a sanity check after drafting, not a goal to optimize sentence by sentence.
 A paper that passes every band can still read badly; one or two flags on a strong section are fine.
 

@@ -617,7 +617,7 @@ Flag the following as `[WARN]`:
 **Overused or inflated vocabulary** — replace with simpler alternatives:
 `utilize` (→ use), `emerges`, `pioneered`, `encompass`, `poised to become`, `paramount`, `harbor`, `foster`
 
-The house description of the voice and its list of patterns to steer away from (e.g., clipped plain-word prose, chained "; thus," connectives, formula sentences, metaphorical verbs, author names as subjects, an ambiguous "it", ", and" joining unrelated thoughts) live in technical-writing-style and are checked in Check 7.
+The house description of the voice and its list of patterns to steer away from (e.g., clipped plain-word prose, chained "; thus," connectives, formula sentences, metaphorical or mental verbs, author names as subjects once the paper is cut for length, an ambiguous "it", ", and" joining unrelated thoughts) live in technical-writing-style and are checked in Check 7.
 
 **Imprecise word choices** — flag the following specific substitutions as `[WARN]`:
 - `calculation` in a mathematical or algorithmic context → prefer `computation`. "Calculation" implies arithmetic; "computation" covers algorithmic processing.
