@@ -129,6 +129,50 @@ Structure is how a paper tells its story; this section is about choosing the sto
 8. **Check the story survives a skim.** A coauthor who reads only the abstract, the front figure and its caption, the contribution list, and each experiment's first sentence should be able to state the one-sentence claim. If they state a different one, fix the story before the prose.
 9. **Anticipate the main objection to the core assumption, briefly.** Ask what a skeptical reviewer would doubt about the premise (e.g. whether the tasks the method targets occur often enough to matter), check it against the literature, including neighboring fields (an agent can survey these), and answer it in a sentence or two, with citations, where the premise is stated. Do not overdo this: harping on anticipated concerns makes the writing weak. It is usually better to spend the space explaining the strengths of the proposed approach clearly than to anticipate and explain away every limitation.
 
+## Cutting to a page limit
+
+Cut a draft that is over its limit in two passes: remove content first, then trim words.
+A cut is a choice about the story, so settle the story first (*Choosing the story*).
+Word trimming alone rarely recovers more than a tenth of a section, so a draft that is a page over needs content removed.
+
+**Set up.**
+- Measure the overrun from the compiled PDF in lines or columns, state the target ("about 70 lines"), and measure again after every round.
+- Leave the uncut draft untouched as the source, and cut in a copy (a new folder of section files in a LaTeX project).
+- Put each removed sentence, equation, or table row in a source comment at the place it was removed, with the date and the reason, so it can come back. Keep the comments that record where each number comes from.
+- Before cutting, list the decisions that belong to the authors (which equations stay displayed, which figures, which table rows, which results), each with the lines it saves and what the paper loses, and recommend one. Flag any cut that removes a stated assumption or limitation.
+- An abstract that the author wrote changes only with the author's approval.
+- New content that the story needs (a missing definition, the plan for the next stage) is paid for with further cuts; report the net.
+
+**Pass 1: remove content, largest unit first.** Remove whole sentences, paragraphs, equations, and rows, in this order:
+1. Repeats. Remove a repeat; do not rephrase it. A point made in two places stays where it is argued: an introduction paragraph that restates the key insight, a problem-statement sentence that previews the results, or a results sentence that restates a table.
+2. Secondary machinery. Standard models and background mathematics (equations of motion, a standard controller, a filter) drop to one to three sentences with a citation, keeping only the symbols that later text uses. The main contribution keeps its displayed equations (*Definitions, assumptions, and results*).
+3. Detail that a reader does not need to follow the argument: implementation numbers, setup values, and per-baseline mechanics. These go to the appendix where the venue allows one (*Choosing the story*, item 7), and to source comments where it does not.
+4. Results. Drop a result that supports no hypothesis, and, when two results support the same claim, keep the stronger. Before dropping a result, find the discussion sentence that rests on it. Never drop a result because it is against the message (*Choosing the story*, item 6).
+5. Figures, last, and only by the authors' decision.
+
+**Pass 2: trim words.** These patterns come from the author's own trims of a draft that was a page over on the day of a deadline.
+They are for cutting to length in a difficult situation only, not for technical writing in general: each one buys lines at a cost in readability, which is named beside it, and most of them go against the voice described above.
+Use them only after pass 1, only as far as the limit requires, and starting with the ones that cost least; when the space comes back (a longer version, a camera-ready with an extra page), undo them from the source draft.
+- Replace an announcing sentence with a header, and open with the claim: "Our first key insight is that, to certify a motion through an impact, the arm must commit …" becomes "To certify a motion through an impact, the arm must commit …" under a header that names the insight. Cost: the prose no longer says how the paragraph relates to the one before, so the reader depends on the headers (compare *Signposts*).
+- State each reason once, in the place where it is argued. In the contributions, the abstract, and a closing sentence, the claim stands alone with a pointer. Cost: a reader who skims those places gets claims without reasons. Do not remove the reason from the place where it is argued (*A claim, then its reason*).
+- A contribution item becomes one sentence that says what we contribute and where (this overrides the two-sentence form in *Contributions*). Cost: the item no longer says why the contribution matters.
+- Turn a chain of clauses into a parallel list of verbs, with a qualifier in parentheses: "provably hit the intended body within a speed window, avoid other collisions (before, during, and after impact), and obey torque limits". Cost: small; the list loses how its items relate.
+- Drop repeated possessives and articles ("the arm's inertia, its tracking error" becomes "inertia, tracking error"), grading adjectives ("useful", "among the hardest"), and a hedge that is already stated nearby. Cost: the prose moves toward the clipped style in *Patterns to steer away from*, so stop before a sentence reads as a note.
+- In summary positions (the abstract and the last sentence of the introduction), name the categories of future work; give the specifics once, in the plan. Cost: the summary is vaguer (compare *Concrete subjects and verbs*).
+- Keep result details out of the introduction, and keep at most one headline number in the abstract. Cost: small; this is close to the usual advice for an abstract.
+- Attach a consequence with a semicolon ("; so", "; instead,") in place of a second sentence. Cost: none; this is already part of the voice.
+
+Do not shorten by joining weakly related clauses with ", and", by coining compounds or bare verbs (*Abstract*, "Shorten by cutting content, not connectives"), by lab shorthand ("in sim"), by shrinking spacing, fonts, or floats, or by removing the comments that record sources.
+
+**Check after cutting.** Trimming breaks sentences in predictable ways, so reread every trimmed sentence for:
+- a lost subject or verb ("feedforward torque alone means the impact grows by at most …", where the bound is on the tracking error);
+- a citation that now sits on a claim it does not support, because the clause it supported was cut;
+- a claim that became stronger when its qualifier was cut ("our implementation is sound", when soundness is still to be proved);
+- a name or term now used two ways, because only one of its uses was edited;
+- cross-references to hypotheses, equations, or sections that were renumbered or removed, symbols whose definition was cut, and text that no longer matches a table's labels.
+
+Then check for agentive verbs (*Who does what*), run the skim test (*Choosing the story*, item 8), compile, and measure again.
+
 ## Document architecture
 
 **Every section and subsection opens with a brief summary paragraph** saying what follows and why the reader needs it (appendices too). An existing opening paragraph can serve; do not add redundant signposting or a paragraph that restates the heading. When the summary previews the headers that follow, it uses the headers' words verbatim, so the reader can match them. Prefer "we" as the subject of a section opener ("We now bound …", "In this section, we construct …") over the document as subject ("This section presents …"), which reads as soulless; this is a preference, not a ban. A subsection opener just says briefly what we do there, without "In this subsection"; an appendix may open with "This appendix …".
