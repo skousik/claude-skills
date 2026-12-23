@@ -1,6 +1,6 @@
 ---
 name: figure-making
-description: House rules for making and revising figures in technical papers and documents (robotics, control, ML, applied math). Covers layout and composition (left-to-right panels, timestep panels plus a summary plot, equal panel heights, panel labels on one baseline, tight crops, direct labels at curve ends), size and fonts (final printed width, the paper's font family such as Times New Roman for IEEE, embedded fonts), figure captions, figures for key constructions, front figures, simulation renders and timelapses, photos and video frames under double-blind review, and provenance from scripts. Includes a matplotlib style helper (scripts/figstyle.py). Use this skill whenever you create, edit, restyle, or review any figure, plot, render, timelapse, diagram, or figure caption for a paper, proposal, report, or slide, even if the user only says "make a plot of this", "fix the whitespace", or "the labels look off". For the choice of chart form and color palette validation, also use the dataviz skill.
+description: House rules for making and revising figures in technical papers and documents (robotics, control, ML, applied math). Covers layout and composition (left-to-right panels, timestep panels plus a summary plot, equal panel heights, panel labels on one baseline, tight crops, direct labels at curve ends, a mock-up of the whole figure first, whole-versus-part feedback), drawn scenes and illustrations (one reserved style for the figure's subject, outlines, people drawn from rounded shapes instead of stick figures, recurring characters, plausible poses, relative scale, semi-transparent overlay regions, ends of bands and arrows), TikZ drawings, size and fonts (final printed width, the paper's font family such as Times New Roman for IEEE, embedded fonts), figure captions, figures for key constructions, front figures, simulation renders and timelapses, photos and video frames under double-blind review, and provenance from scripts. Includes a matplotlib style helper (scripts/figstyle.py). Use this skill whenever you create, edit, restyle, or review any figure, plot, render, timelapse, diagram, illustration, TikZ drawing, or figure caption for a paper, proposal, report, or slide, even if the user only says "make a plot of this", "fix the whitespace", or "the labels look off". For the choice of chart form and color palette validation, also use the dataviz skill.
 ---
 
 # Figure Making
@@ -14,6 +14,8 @@ For the chart form and for validating a color palette, also follow the `dataviz`
 1. **Read the paper's format.** Find the document class, the column and text widths, the body and caption font family and size, and whether review is double-blind. IEEE two-column: column width about 3.5 in, text width about 7.16 in, Times body text, 8 pt captions.
 2. **Find the claim.** Name the one point a reader should take from the figure, and the text that will cite it. A figure with no claim in the text is cut or moved to the appendix.
 3. **Use a script.** Every figure comes from a script in the repository, which writes to a gitignored output folder. Leave a LaTeX comment next to `\includegraphics` naming the script and the commit, so numbers in the caption and text can be traced back.
+4. **Mock-up first.** For a figure with several panels, compose a rough version of the whole figure at its printed size before refining any single panel. The mock-up shows whether the medium works (line drawing, render, photo) and whether the panels read together, which a polished panel on its own does not.
+5. **Whole or part.** Before revising a figure, ask the user whether they prefer to give feedback on the whole figure first or on its parts (a panel, a subfigure, a callout, a zoom-in box). Then follow the order they choose.
 
 ## Layout and composition
 
@@ -26,16 +28,61 @@ Run only as many steps as the figure and the claim need.
 - Give side-by-side panels the same height and bottom edge. In matplotlib, place axes by size in inches (`figstyle.inches`) instead of relying on a grid with fixed-aspect panels, which leaves gaps around square images and equal-aspect plots.
 - Size an image panel to the image's own aspect ratio at the shared panel height, and crop the image itself to its content.
 - Crop margins tightly, especially at the top and bottom and above the caption (`bbox_inches="tight"` with a small pad, or explicit figure dimensions that fit the panels).
+- In a grid of scenes, size each scene to fill its cell. If a scene leaves much of its cell empty, enlarge its subject or choose a subject that fills the cell, instead of leaving the gap.
 
 **Panel labels.** Put the labels ((a), (b), …) on one baseline, all aligned the same way (`figstyle.panel_titles`). Never let per-axes titles float at different heights.
 
-**Labels on the data.** Label curves directly at their right-hand ends, or beside a marker, instead of with text floating in the middle of the plot. Use a legend only when direct labels would collide. Keep text in ink colors (black or dark grey), never in the series color.
+**Labels on the data.** Label curves directly at their right-hand ends, or beside a marker, instead of with text floating in the middle of the plot. Keep text in ink colors (black or dark grey), never in the series color.
+
+**Legends.** By default, include a legend in a plot, especially a plot derived from data.
+After drawing it, assess whether the legend makes the plot look cluttered; if it does, ask the user whether they want the legend or not, instead of removing it silently.
 
 **Annotations.** Use otherwise-empty space for annotations that help the reader (an equation relating the panels, such as $Z = Z_1 \oplus Z_2$, or an operator symbol between inputs and output).
 Separate panels with thin light-grey rules where adjacent panels could be read as one.
 Drop a plot whose curves coincide and carry no information; report it in a sentence or a table instead.
 
 **Consistency.** Use one color per object across the whole paper (the same blue for the same set in every figure), and keep method figures in the same visual conventions (colors, symbols) as result figures.
+Within a figure, when every panel shows the same kind of object (a certified set, a prediction, an error region), reserve one color and one line style for that object, and use them for nothing else in the figure.
+A reader can then find the figure's subject in each panel at a glance.
+
+## Drawn scenes and illustrations
+
+These rules apply to drawn scenes (line drawings of robots, people, and objects), whatever tool draws them.
+
+**Outlines (a suggestion, not a rule).** In a line drawing, consider giving every filled shape the same outline (one color, one weight), since a shape that alone lacks an outline can look unfinished next to its neighbors.
+Leaving some or all shapes without outlines is also a valid visual style; choose it on purpose and apply it consistently.
+
+**Objects with mass have area (a suggestion; ask the user).** One possible style for a line drawing is to draw every object that has mass as a shape with nonzero area, not as a bare line: a table leg is a thin rectangle, and a drill or a nail is a thin outlined bar.
+In this style, bare lines are kept for things without mass, such as a path, a ground line, or a boundary.
+Ask the user whether they prefer this style before applying it.
+
+**Recurring characters.** Draw a character that appears in several panels (a robot, a person) once, as a reusable part with fixed proportions, and place that part in each panel.
+Check that its proportions are plausible, for example equal link lengths on a robot's two arms, since a reader notices a limb that changes length between panels.
+
+**Drawn figures of people.** Avoid stick figures. Aim instead for figures built from rounded rectangles, like the ones on bathroom signs: draw each limb as a rounded bar, not a single line.
+Join the parts that belong to one garment or one body (torso and arms, the two trouser legs), so no outline divides them.
+
+**Plausible poses.** Check each pose against how the task is done: where the elbows sit, how a tool or cup is held, and whether a limb passes through the body or hides the object it holds.
+Fix a pose that a person who does the task would find odd, even if the drawing is otherwise clear.
+
+**Relative scale.** Within a scene, keep objects at believable sizes relative to each other (a person against a car, a hammer against an arm), since a wrong relative size is noticed before anything else in the scene.
+The exception is a manipulation scene, where the tool or the manipulated object may be drawn larger than life for emphasis.
+
+**Overlays.** When a region is drawn over other objects, fill it with a semi-transparent color, so the objects behind it stay visible.
+Examples of such regions are a certified set, a reachable set, and a field of view; these are examples only, and the same objects need no transparency when nothing lies behind them.
+Check the fill against every background it crosses, and raise its opacity over a dark background.
+When an overlay region sits on or inside an object, shape its edge to follow the object's edge, and center the detail it surrounds inside it.
+A box that cuts across a curved surface, or a detail off to one side of its region, reads as a drawing mistake.
+
+**Ends of bands and arrows.** When a band or tube connects two objects (a corridor between two bodies, a path between two places), run its ends behind those objects, so the reader does not see where it stops.
+Similarly, when an arrow ends at an object, let the tip of the arrowhead just touch the object, with no gap between them.
+
+## TikZ drawings
+
+- Line widths do not scale with `scale`, so choose them for the printed size and check thin parts after scaling.
+- A `pic` placed inside a scaled `pic` or scope needs `transform shape` to take the parent's scale.
+- To draw a union of shapes with one outline, draw every dark edge stroke first and every fill after.
+- Define the figure's colors and styles once, at the top of the file, and reuse them.
 
 ## Size and fonts
 
@@ -80,7 +127,7 @@ A two-column teaser figure is also welcome when the content suits it. It goes be
 **Renders.**
 - **Camera:** choose a view perpendicular to the main motion and frame the subject tightly. Try a few angles at low resolution and pick one by looking.
 - **Occluders:** make tools and other occluders translucent so a construction drawn inside them (a cone, a set, an arrow) stays visible.
-- **Overlays:** draw constructions with thick lines and arrows in the paper's colors, and check that lighting has not shifted those colors.
+- **Constructions:** draw constructions with thick lines and arrows in the paper's colors, and check that lighting has not shifted those colors. For regions drawn over other objects in a line drawing, see *Overlays* under *Drawn scenes and illustrations*.
 
 **Timelapses.** Ghost earlier poses with increasing opacity and draw the key pose (e.g. contact) opaque. Use three or four poses, and place the summary plot to the right, as in the timestep rule above.
 
@@ -91,7 +138,7 @@ A two-column teaser figure is also welcome when the content suits it. It goes be
 
 ## Final check
 
-Render the figure at its printed size and look at it before handing it over. Check:
+After every change to a figure, render it at its printed size and look at the result before reporting the change or handing the figure over, since code that compiles can still draw the wrong thing. Check:
 - panels have equal heights and labels sit on one baseline;
 - no text collides or floats away from what it labels;
 - margins are tight;
@@ -99,3 +146,5 @@ Render the figure at its printed size and look at it before handing it over. Che
 - colors are consistent with the other figures;
 - double-blind anonymity holds;
 - every number in the caption or the citing text matches the script's output.
+
+When handing the figure back, say what still looks weak, so the user can decide whether it matters.
