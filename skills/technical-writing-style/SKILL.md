@@ -129,6 +129,21 @@ Structure is how a paper tells its story; this section is about choosing the sto
 8. **Check the story survives a skim.** A coauthor who reads only the abstract, the front figure and its caption, the contribution list, and each experiment's first sentence should be able to state the one-sentence claim. If they state a different one, fix the story before the prose.
 9. **Anticipate the main objection to the core assumption, briefly.** Ask what a skeptical reviewer would doubt about the premise (e.g. whether the tasks the method targets occur often enough to matter), check it against the literature, including neighboring fields (an agent can survey these), and answer it in a sentence or two, with citations, where the premise is stated. Do not overdo this: harping on anticipated concerns makes the writing weak. It is usually better to spend the space explaining the strengths of the proposed approach clearly than to anticipate and explain away every limitation.
 
+## Drafting: outline before prose
+
+Always generate new text in three stages, for a paragraph, a section, or a whole paper. Do not write prose straight from notes, comments, or a conversation: prose written that way tries to keep every detail, and the argument is buried under it.
+
+1. **Coarse outline.** List the sections (or, for one section, its parts) and the one idea each carries. Settle the story first (*Choosing the story*).
+2. **Paragraph-by-paragraph outline.** One top-level item per paragraph, written as the claim that paragraph makes (in LaTeX with the `outlines` package, a `\1` item). Under it, one second-level item per thought or step of that paragraph's argument (`\2`), and third-level items for sub-thoughts (`\3`). The second- and third-level items are fragments, not sentences; they may become sentences later. The goal at this stage is a cohesive structure of thoughts and arguments, so demote or drop detail that the argument does not need.
+   - **Test:** the big idea must be clear from the top-level items alone, read in order, without any second-level item. If it is not, fix the outline before writing.
+   - Fragments that are too terse to understand on their own (a bare name, a label, half of a contrast) get a few more words, so the author can check the outline without the notes.
+   - Get the author's approval of this outline before writing prose.
+3. **Prose.** Turn the approved outline fairly directly into prose: one paragraph per top-level item, in the same order, opening with a topic sentence that states its claim; the lower-level items become its sentences. Stay close to the outline, and do not add ideas that are not in it. Source notes may be consulted to understand an item or to borrow the author's phrasing. Keep the gist that the argument needs, and leave out incidental specifics (numbers, minor names, story details) unless the outline calls for them.
+
+Keep the outline after the prose is written (in a notes appendix, a comment, or a separate file), so the structure can be checked against the prose later. When the author edits the prose and loses the thread, go back to the outline, not to the notes.
+
+When the author's notes are long or scattered, stage 2 is also where the notes are moved out of the way (for example, to a "brainstorming and notes" appendix that still compiles), so the outline is the only thing in the section.
+
 ## Cutting to a page limit
 
 Cut a draft that is over its limit in two passes: remove content first, then trim words.
@@ -328,6 +343,7 @@ For before/after rewrites illustrating the structural rules, read `references/re
 
 Run this on any section or full draft before calling it done:
 
+- [ ] New text was generated from an approved paragraph-by-paragraph outline (*Drafting: outline before prose*), whose top-level items alone give the argument.
 - [ ] The one-sentence claim and the spine are written down; the abstract, the last introduction paragraph, and the first sentence of the conclusion state the same claim, and every result supports it (Choosing the story).
 - [ ] Every contribution names its hypotheses, every hypothesis serves a contribution, baselines are named by what they compute with differences in setting stated, and ablations are separate from baselines.
 - [ ] Every displayed equation or bound has a stated purpose and an immediate consequence.
