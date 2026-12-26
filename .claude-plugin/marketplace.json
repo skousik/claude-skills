@@ -4,13 +4,13 @@
     "name": "Shreyas Kousik"
   },
   "metadata": {
-    "description": "Claude Code skills for writing, proofreading, and making figures for technical papers."
+    "description": "Claude Code skills for writing proposals, and for writing, proofreading, and making figures for technical papers."
   },
   "plugins": [
     {
       "name": "paper-writing",
       "source": "./",
-      "description": "Technical writing style, proofreading, and figure-making skills for research papers."
+      "description": "Proposal-writing, technical writing style, proofreading, and figure-making skills for research papers and proposals."
     }
   ]
 }

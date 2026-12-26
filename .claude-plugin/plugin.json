@@ -1,7 +1,7 @@
 {
   "name": "paper-writing",
-  "version": "1.1.0",
-  "description": "House style for technical writing, proofreading, and paper figures in robotics, control, ML, and applied math.",
+  "version": "1.2.0",
+  "description": "Proposal writing by brainstorm and interview, and house style for technical writing, proofreading, and paper figures in robotics, control, ML, and applied math.",
   "author": {
     "name": "Shreyas Kousik"
   },
@@ -14,6 +14,7 @@
     "figures",
     "matplotlib",
     "research",
-    "papers"
+    "papers",
+    "proposals"
   ]
 }

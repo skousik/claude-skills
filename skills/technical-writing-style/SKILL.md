@@ -135,6 +135,8 @@ Structure is how a paper tells its story; this section is about choosing the sto
 
 ## Drafting: outline before prose
 
+For a new proposal, or when the author has ideas but no notes or settled story, run the brainstorm and author-interview phases of the `proposal-writing` skill first (if it is installed), then return here for the outlines.
+
 Always generate new text in three stages, for a paragraph, a section, or a whole paper. Do not write prose straight from notes, comments, or a conversation: prose written that way tries to keep every detail, and the argument is buried under it.
 
 1. **Coarse outline.** List the sections (or, for one section, its parts) and the one idea each carries. Settle the story first (*Choosing the story*).

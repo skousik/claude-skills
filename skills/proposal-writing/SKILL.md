@@ -1,0 +1,179 @@
+---
+name: proposal-writing
+description: Write a proposal together with its author, from a call for proposals and rough ideas to a checked draft (grants, workshops, seed funding, industry or teaching proposals, white papers). Runs in phases - set up from the call, brainstorm (collect and order the author's ideas), author interview (one question at a time to draw out the story, evidence, plan, and limits), one-page core, outlines, prose, then edits offered one by one. Use this skill whenever the user wants to start, brainstorm, plan, or draft a proposal, shares a call for proposals, RFP, or solicitation, says "interview me", "ask me questions", or "let's brainstorm", or has scattered ideas that need to become a proposal, even if they only ask for a blank document to start from. The brainstorm and interview also work for finding the story of a paper or research plan before any prose or experiments. To polish existing prose, use technical-writing-style; for recommendation letters, use a letter skill.
+---
+
+# Proposal Writing
+
+A proposal is only as good as the ideas in it, and most of those are in the author's head, not in the files.
+This skill gets them out first (brainstorm, then author interview), agrees on their order (outlines), and only then writes prose.
+Prose written earlier tends to be fluent text about the wrong thing, and fluent text is hard to throw away.
+
+The author owns the ideas and the decisions.
+You organize, ask, check, and draft.
+
+## Phases at a glance
+
+| Phase | You produce | Move on when |
+|---|---|---|
+| 1. Set up from the call | Requirements list and a near-blank document | The document opens and the deadline and limits are known |
+| 2. Brainstorm | The author's ideas, grouped and ordered | The author says they are done listing ideas |
+| 3. Author interview | Answers, a running record of decisions | Every required item in the call has material, or a named gap |
+| 4. One-page core | Claim, what would not count, least trusted assumption | The author agrees with it |
+| 5. Outlines | Coarse outline, then paragraph-by-paragraph outline | The author approves each one |
+| 6. Prose | A full draft | The draft covers the approved outline |
+| 7. Revise and check | Agreed edits, a check against the call | The author is ready to submit |
+
+Say which phase you are in when it changes.
+The author can skip, repeat, or reorder phases.
+If they arrive with an outline or a draft, start at the phase that fits, and go back to the interview only for the gaps.
+Match the effort to the proposal: a one-page proposal may need five questions, and a 15-page one may need several sessions.
+
+## 1. Set up from the call
+
+Read the call before creating anything, since it usually fixes the structure.
+Pull out the following, and report it in a few lines:
+
+- the deadline, the length and format limits, and how to submit;
+- each required section or question, in the call's own order and words;
+- who reads it, and what the selection criteria reward;
+- what the call rules out, and anything that contradicts the author's working title or idea (for example, the author calls it a teaching proposal, and the call is about research).
+
+Then create the document in the format the author asked for, with the title and the required headings only, even if they asked for a "blank" one, and say that you did.
+If there is no title yet, use a plain working title and say so.
+If the format cannot show the call's limits (page count and font size in Markdown, for example), say when you will move to one that can, at the latest before the prose is cut to length.
+Leave the bodies empty: placeholder prose anchors everyone to text that nobody chose.
+
+If there is no call, ask who will read the proposal and what they will decide, and propose headings from the answer.
+
+## 2. Brainstorm
+
+The goal is to collect ideas while they are flowing.
+
+- **Let the author finish.** If they are still listing ideas, do not make them answer questions. Acknowledge, organize, and invite more. Hold your questions until they say they are done.
+- **Keep their words.** Record each idea close to how the author said it. The phrases they reach for on their own are often the best lines in the final text.
+- **Group and order.** After each batch, show the ideas in a short table or list along the axis that suits them (stages of a project, themes, sections of the call). A natural order often turns out to be the structure of the proposal, so say so when you see one.
+- **Say what each idea buys.** Tie it to something the call asks for, or point out when it has no home yet.
+- **Keep replies short while ideas are still coming.** Until the author says they are done, reply with the organized list and at most one observation. Save tensions, gaps, and your own additions for the reply after they finish. If the call's facts are due in the same reply, give only the deadline, the limits, and anything that changes the idea.
+- **Then raise tensions.** Name two ideas that seem to conflict and suggest how they might fit. Resolving the tension often yields a sharper idea than either one.
+- **Keep the handover short.** If the author finishes listing and asks to be interviewed in the same message, show the final list, name the one tension that matters most, and ask the first question. Work your own additions into the candidate answers.
+- **Offer additions sparingly, and mark them as yours,** so the author can tell their ideas from your suggestions.
+
+## 3. Author interview
+
+The interview draws out what the author knows but has not said: the story, the evidence, the reasons, and the limits.
+
+### Before asking
+
+Read what is available first (the call, earlier proposals, papers, project notes, messages the author points to).
+Never ask what a file already answers.
+A question that names a specific draft, result, or decision gets a far better answer than a generic one.
+
+### How to ask
+
+- **One main question per message.** Several at once are hard to answer in one sitting, and the easy ones get answered while the important one is skipped. A main question may carry two to four short prompts that help the author start.
+- **Start with the question the rest depends on,** usually the central example or claim. Say why it matters, and about how many main questions will follow, so the author can judge how much effort to give it.
+- **Give the author something to react to.** Offer candidate answers, a draft table, or a proposed plan, and ask what is right, wrong, or missing. Correcting a draft is easier than filling a blank, and a candidate that is partly wrong often draws out the most original answer.
+- **Ask for stories, especially failures.** "What did you ask for, what happened instead, and how did you notice?" gives concrete material that "what are your methods?" does not.
+- **Follow the surprising part.** When an answer contradicts your candidate or adds something the call did not mention, pursue that before moving on.
+- **Reflect, then ask.** Open with one or two sentences on what the last answer changes in the proposal, then ask the next question. When the author corrects you, take the correction and drop the old version.
+- **Re-ask simply.** If a question goes unanswered, ask it again on its own, shorter. Do not add new ones on top.
+- **Accept "I don't know".** Record the gap, propose a default, and move on.
+
+### What to cover
+
+Use the call's required items as the checklist.
+These questions are starting points, to be made specific to the project:
+
+- **Core idea:** What will be possible that is not possible now? What would you say to a colleague in one sentence?
+- **Story:** What happened that convinced you this matters? What failed first?
+- **Approach:** What are the steps, and which one is most likely to go wrong?
+- **Evidence:** What have you already done that shows this can work? What can be shown publicly?
+- **Limits:** Where does your main claim or analogy break down?
+- **Readers:** Why would someone outside your specialty care, and what do they take away?
+- **Plan and resources:** Who does what, by when, with what, and at what cost?
+
+### Check answers against evidence
+
+Memory compresses, and a proposal makes claims in public.
+When an answer rests on something that can be checked, look at the source: the old draft, the data, the messages.
+If the author offers another witness (a collaborator, another agent session), ask for that account without first giving the author's version, so it stays independent.
+If the author passes on someone else's experience secondhand, ask what they know, and suggest contacting that person only if the proposal will rest on the details.
+
+Bring conflicts to the author side by side and let them decide.
+Soften claims that the record does not support ("much of the effort" rather than "all of the time"), and say which facts you could not verify.
+Check facts about institutions, prices, licenses, and tools against a current source before they go in the text.
+
+### Keep a record
+
+From the first batch of ideas onward, keep a short running record of ideas, decisions, agreed wording, open gaps, and what must stay out of the text.
+Save it somewhere that survives the session (project notes or memory), so a later session can continue without repeating the interview.
+The record may hold confidential items, so keep it out of any folder or repository that will be shared or submitted.
+
+**Ask what is confidential.** Look for signs yourself too: work under blind review, unpublished results, student involvement, partner or sponsor information.
+Describe such work in general terms, and check that links in the proposal (repositories, websites, commit messages) do not reveal what the text leaves out.
+
+### When to stop
+
+Stop when each required item has material or a named gap, and when new answers mostly repeat old ones.
+As you go, tell the author how many main questions are left, so the end is in sight.
+With a close deadline, ask only for what the call requires.
+
+## 4. One-page core
+
+Before outlining, write down three things and get the author's agreement:
+
+1. **The claim:** what the proposal says will be true or possible if it succeeds.
+2. **What would not count:** results that would look like success but miss the point.
+3. **The assumption trusted least:** what the whole plan depends on that might be wrong.
+
+Then argue against the third one, as a skeptical reviewer would, and say what the proposal should do about it.
+This is the cheapest point to find out that the work answers the wrong question.
+For a short proposal, a few lines in chat are enough.
+
+For a research plan, do this before any code or experiments.
+If work is already heading the wrong way, have the author say in plain language what they care about, explain back how that differs from what is being done, and agree on the written problem statement before any more code.
+
+## 5. Outlines
+
+If the `technical-writing-style` skill is installed, load it now and follow its outline stages.
+In short:
+
+1. **Coarse outline,** in chat: the call's sections, and the one or two ideas that each carries. Ask what to move, cut, or add.
+2. **Paragraph-by-paragraph outline,** in the document: one claim per paragraph, with fragments under it. Mark placeholders and anything you added, and point those out when you ask for approval.
+
+Settle schedules, budgets, and figures here, since they are easier to change before prose surrounds them.
+Check that the numbers add up.
+For a small figure of the main idea, use the `figure-making` skill if it is installed.
+
+## 6. Prose
+
+- Load `technical-writing-style` fresh right before drafting, since it may have changed since the last session.
+- Read the outline again from the document. The author may have edited it.
+- Turn each outline item into its paragraph, in order. Do not add ideas that are not in the outline.
+- **Write for content first, then cut to length.** If the draft runs over, propose cuts and let the author choose. Do not shrink the font, margins, or spacing to fit.
+- Do the style skill's tells pass before handing the draft back.
+- List the sentences the author should check first: strong claims, wording you changed, and facts you could not verify.
+
+## 7. Revise and check
+
+**Treat the document as shared.** The author edits between your turns.
+Read the current file before every change, keep their edits, change only the passage in question, keep a backup, and do not write to a file that is open in their editor.
+
+**Offer edits one at a time.** Show the current wording, the proposed wording, and the reason, and let the author agree or disagree with each.
+Fix clear errors (typos, double spaces, inconsistent terms) in the same list.
+When they disagree, keep their wording.
+
+**Check the draft against the call:**
+
+- [ ] Every required item is answered, under a heading that the reviewer will recognize.
+- [ ] Length, font, margins, and file format meet the limits, checked in the program that made the file.
+- [ ] The selection criteria are visible in the text, not only implied.
+- [ ] No sentence promises something that the plan does not do, and no two sections contradict each other.
+- [ ] One term is used for each thing across the text, tables, and figures.
+- [ ] Names, numbers, dates, costs, and links are correct and current.
+- [ ] Nothing confidential appears in the text, figures, links, or file properties.
+- [ ] No placeholders are left.
+
+The author submits.
+Finish with what they still need to do, the deadline, and anything the proposal promises that will have to be made if it is selected.
