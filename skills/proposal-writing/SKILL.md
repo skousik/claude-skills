@@ -104,6 +104,7 @@ These questions are starting points, to be made specific to the project:
 - **Limits:** Where does your main claim or analogy break down?
 - **Readers:** Why would someone outside your specialty care, and what do they take away?
 - **Plan and resources:** Who does what, by when, with what, and at what cost?
+- **Broader impacts:** What have you already done, what will this funding add, how many people will it reach, and how does it feed back into the research?
 
 ### Check answers against evidence
 
@@ -151,6 +152,17 @@ For a short proposal, a few lines in chat are enough.
 For a research plan, do this before any code or experiments.
 If work is already heading the wrong way, have the author say in plain language what they care about, explain back how that differs from what is being done, and agree on the written problem statement before any more code.
 
+### Probes: small experiments while the proposal takes shape
+
+Once the core is agreed, a small experiment can show whether the least trusted assumption holds before the proposal is built on it.
+In the early writing stages, each probe should take no more than a few minutes to run.
+If it needs longer, cut the number of cases, methods, or repeats, and leave the full experiment until a probe shows that it is worth running.
+
+- **One question per probe,** chosen because the answer would change the proposal.
+- **Say in advance how each outcome will be read,** including the one that would sink the idea, and stop at a fixed time limit.
+- **Report what it does to the proposal:** which claim to keep, soften, drop, or test next. Something noticed only after looking at the data needs a fresh probe.
+- **Do not present a probe as a result.** A few repeats with rough settings can guide the next step, but evidence in the proposal needs a proper experiment.
+
 ## 5. Outlines
 
 If the `technical-writing-style` skill is installed, load it now and follow its outline stages.
@@ -161,10 +173,16 @@ In short:
 
 For a technical research proposal, the outline of each objective should also have:
 
-- **A formal problem statement,** with its equations in the objective itself and not only in a background section. A word such as "provably" needs a stated result behind it.
-- **Proved, demonstrated, and proposed work kept apart,** so that a reader never has to guess which is which.
+- **An opening question and key idea in plain words,** before the formal problem statement.
+- **A formal problem statement,** with its equations in the objective itself and not only in a background section. A word such as "provably" needs a stated result behind it. Display only the problem, the main construction, and the target result (about two to four equations), and describe the other steps in words. Keep the cut equations in a separate notes file.
+- **A testable hypothesis,** and what will be learned if it turns out to be false.
+- **Tasks ordered from simple to hard:** start each one from the simplest version that could work, and say what each step adds.
+- **Proved, demonstrated, and proposed work kept apart,** so that a reader never has to guess which is which. End each preliminary result with what it does not do yet, and name the objective that takes it up.
 - **Success criteria** with numbers and named baselines.
 - **A fallback** for its most likely failure, and a way to start that does not wait for the other objectives.
+
+Give every objective the same parts in the same order (overview, background, tasks, success criteria, risks), with the largest share for the tasks, often about half.
+Compare the lengths of the objectives before writing prose, since one that has outgrown the others is easier to cut now.
 
 Keep the scope narrow.
 Several applications look scattered unless one model or one running example goes through all of them.
@@ -172,17 +190,26 @@ Rank the parts of each objective (core, second, extension), so that cuts are eas
 
 Settle schedules, budgets, and figures here, since they are easier to change before prose surrounds them.
 Check that the numbers add up.
-For a small figure of the main idea, use the `figure-making` skill if it is installed.
+Plan a concept figure for the first page, and at least one figure for each objective.
+Use the `figure-making` skill if it is installed, and follow its section on proposals.
 
 ## 6. Prose
 
 - Load `technical-writing-style` fresh right before drafting, since it may have changed since the last session.
 - Read the outline again from the document. The author may have edited it.
 - Turn each outline item into its paragraph, in order. Do not add ideas that are not in the outline.
+- **Bold at most one full sentence per task,** the one that a skimming reader must remember.
 - **Write for content first, then cut to length.** If the draft runs over, propose cuts and let the author choose. Do not shrink the font, margins, or spacing to fit.
 - **A short summary for early feedback can come last.** If the author wants to send one page to program staff, it is often easier to write most of the narrative first and then distill it. The author sends it.
+- **Say what is novel, and be accurate about it.** Reviewers look for novelty, so use the word as often as it is true; the style skill's limit on "novel", and its script's flag for it, do not apply to proposals. Each time, make clear what is new and compared to what, and check it against the literature.
 - Do the style skill's tells pass before handing the draft back.
 - List the sentences the author should check first: strong claims, wording you changed, and facts you could not verify.
+
+**Avoid these, which are common in proposals:**
+
+- **Long citation strings.** Cite the two or three works that best support the claim, and say what each one shows. A reader cannot tell which of a dozen citations matters. The exception is a sentence whose point is the author's track record, where a longer list is evidence.
+- **Promotional words** ("uniquely positioned", "groundbreaking", "excitingly"). Give the evidence instead: what has been built, proved, or measured.
+- **Openings that would fit any proposal** ("X offers significant potential to…"). Start with the specific problem, example, or question that this proposal is about.
 
 ## 7. Revise and check
 
@@ -199,7 +226,7 @@ When they disagree, keep their wording.
 - [ ] Length, font, margins, and file format meet the limits, checked in the program that made the file.
 - [ ] The selection criteria are visible in the text, not only implied.
 - [ ] No sentence promises something that the plan does not do, and no two sections contradict each other.
-- [ ] Every claim to be the first or only one is backed by a literature search, or softened.
+- [ ] Every claim to be novel, the first, or the only one is backed by a literature search, or softened.
 - [ ] Proved, demonstrated, and proposed work are told apart, and every equation has been checked.
 - [ ] One term is used for each thing across the text, tables, and figures.
 - [ ] Names, numbers, dates, costs, and links are correct and current.
