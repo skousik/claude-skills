@@ -37,12 +37,23 @@ Pull out the following, and report it in a few lines:
 - the deadline, the length and format limits, and how to submit;
 - each required section or question, in the call's own order and words;
 - who reads it, and what the selection criteria reward;
+- who may apply: eligibility rules and their dates, and any limit on how many proposals one person may submit;
 - what the call rules out, and anything that contradicts the author's working title or idea (for example, the author calls it a teaching proposal, and the call is about research).
 
 Then create the document in the format the author asked for, with the title and the required headings only, even if they asked for a "blank" one, and say that you did.
 If there is no title yet, use a plain working title and say so.
 If the format cannot show the call's limits (page count and font size in Markdown, for example), say when you will move to one that can, at the latest before the prose is cut to length.
 Leave the bodies empty: placeholder prose anchors everyone to text that nobody chose.
+
+If more than one call could fit, compare them before writing: what each one rewards and rules out, its size, its deadline, and whether the author is eligible.
+Keep the parts that every candidate needs separate from the parts that depend on the choice, so that the choice can wait.
+
+If the author has written proposals before, list them and ask which ones to read.
+Look for three things:
+
+- reviews of past proposals, which are the best evidence of how these readers think (if there are none, say so, and do not guess why a proposal was turned down);
+- overlap with proposals still under review, so that you can agree on what this one will not promise;
+- text and structure worth reusing.
 
 If there is no call, ask who will read the proposal and what they will decide, and propose headings from the answer.
 
@@ -89,6 +100,7 @@ These questions are starting points, to be made specific to the project:
 - **Story:** What happened that convinced you this matters? What failed first?
 - **Approach:** What are the steps, and which one is most likely to go wrong?
 - **Evidence:** What have you already done that shows this can work? What can be shown publicly?
+- **Competitor:** Which existing approach will a skeptical reviewer name first? What can yours do that it cannot?
 - **Limits:** Where does your main claim or analogy break down?
 - **Readers:** Why would someone outside your specialty care, and what do they take away?
 - **Plan and resources:** Who does what, by when, with what, and at what cost?
@@ -127,7 +139,12 @@ Before outlining, write down three things and get the author's agreement:
 2. **What would not count:** results that would look like success but miss the point.
 3. **The assumption trusted least:** what the whole plan depends on that might be wrong.
 
-Then argue against the third one, as a skeptical reviewer would, and say what the proposal should do about it.
+Two more lines help in a research proposal:
+
+- **The key insight,** in a few words that the author would say out loud. Each objective should follow from it.
+- **What success means,** stated precisely enough to check, with numbers and a named baseline. Mark numbers that you made up as placeholders for the author to set.
+
+Then argue against the least trusted assumption, as a skeptical reviewer would, and say what the proposal should do about it.
 This is the cheapest point to find out that the work answers the wrong question.
 For a short proposal, a few lines in chat are enough.
 
@@ -142,6 +159,17 @@ In short:
 1. **Coarse outline,** in chat: the call's sections, and the one or two ideas that each carries. Ask what to move, cut, or add.
 2. **Paragraph-by-paragraph outline,** in the document: one claim per paragraph, with fragments under it. Mark placeholders and anything you added, and point those out when you ask for approval.
 
+For a technical research proposal, the outline of each objective should also have:
+
+- **A formal problem statement,** with its equations in the objective itself and not only in a background section. A word such as "provably" needs a stated result behind it.
+- **Proved, demonstrated, and proposed work kept apart,** so that a reader never has to guess which is which.
+- **Success criteria** with numbers and named baselines.
+- **A fallback** for its most likely failure, and a way to start that does not wait for the other objectives.
+
+Keep the scope narrow.
+Several applications look scattered unless one model or one running example goes through all of them.
+Rank the parts of each objective (core, second, extension), so that cuts are easy later.
+
 Settle schedules, budgets, and figures here, since they are easier to change before prose surrounds them.
 Check that the numbers add up.
 For a small figure of the main idea, use the `figure-making` skill if it is installed.
@@ -152,6 +180,7 @@ For a small figure of the main idea, use the `figure-making` skill if it is inst
 - Read the outline again from the document. The author may have edited it.
 - Turn each outline item into its paragraph, in order. Do not add ideas that are not in the outline.
 - **Write for content first, then cut to length.** If the draft runs over, propose cuts and let the author choose. Do not shrink the font, margins, or spacing to fit.
+- **A short summary for early feedback can come last.** If the author wants to send one page to program staff, it is often easier to write most of the narrative first and then distill it. The author sends it.
 - Do the style skill's tells pass before handing the draft back.
 - List the sentences the author should check first: strong claims, wording you changed, and facts you could not verify.
 
@@ -170,6 +199,8 @@ When they disagree, keep their wording.
 - [ ] Length, font, margins, and file format meet the limits, checked in the program that made the file.
 - [ ] The selection criteria are visible in the text, not only implied.
 - [ ] No sentence promises something that the plan does not do, and no two sections contradict each other.
+- [ ] Every claim to be the first or only one is backed by a literature search, or softened.
+- [ ] Proved, demonstrated, and proposed work are told apart, and every equation has been checked.
 - [ ] One term is used for each thing across the text, tables, and figures.
 - [ ] Names, numbers, dates, costs, and links are correct and current.
 - [ ] Nothing confidential appears in the text, figures, links, or file properties.
