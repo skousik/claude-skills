@@ -11,10 +11,10 @@ from pathlib import Path
 
 # Bands: the sentence-rhythm and connective bands follow the author's own pre-2023 papers (five papers, about
 # 22,700 words; see "The voice" in SKILL.md); the rest blend per-paper quartiles of 2/3 hand-picked author papers
-# + 1/3 ICRA 2024-26 finalists.
+# + 1/3 recent conference award finalists.
 # One-sided ceilings sit near the blended 75th percentile and floors near the blended 25th;
 # two-sided bands (sentence and paragraph length, punctuation caps) are wider. On the calibration
-# corpus, author papers median 2 (systems) / 3 (theory) flags; ICRA papers 7 / 5 (see references/tone-*.md).
+# corpus, author papers median 2 (systems) / 3 (theory) flags; finalist papers 7 / 5 (see references/tone-*.md).
 # Each entry is (low, high); None means unbounded on that side.
 TARGETS = {
     "theory": {
@@ -75,7 +75,7 @@ AI_PATTERNS = {
                        r"|foster(?:s|ed|ing)?|showcas(?:e|es|ed|ing)|streamlin(?:e|es|ed|ing)|a testament to"
                        r"|plays? an? (?:crucial|pivotal|key|vital|critical) role)\b",
     "2 significance tacked on": r",\s+(highlighting|underscoring|demonstrating|showcasing|ensuring|emphasizing|paving)\b",
-    "3 plain-word verb for a technical object": r"\b(?:density|model|constraint|cost|state|set|bound|mixture|support|zonotope|controller|filter)s? "
+    "3 plain-word verb for a technical object": r"\b(?:density|model|constraint|cost|state|set|bound|mixture|support|polytope|controller|filter)s? "
                        r"(?:says?|tells?) |\bwritten down\b|\bgives? up\b",
     "5 formula sentence": r"\bH\d+ (?:therefore |thus )?holds\b|\bThese results support H\d|\bfor a practitioner\b"
                        r"|\b(?:is|are|was|were) the (?:\w+ ){0,2}?\w+ that (?:the|a|an|its|their|each|every|our|we|it|they|this|these|one)\b",
@@ -89,7 +89,7 @@ AI_PATTERNS = {
         r"\b(?:lets?|allows?) us\b|\b(?:lives?|living) (?:in|on)\b|\b(?:has|have|had) no notion of\b"
         r"|\bstruggl(?:e|es|ed|ing)\b|\bpays? off\b"
         r"|\b(?:density|densities|model|models|constraint|constraints|cost|costs|state|states|set|sets|bound|bounds|mixture|mixtures"
-        r"|support|supports|zonotope|zonotopes|zonotent|zonotents|representation|representations|method|methods|function|functions)"
+        r"|support|supports|polytope|polytopes|representation|representations|method|methods|function|functions)"
         r"(?: can| may| will| must| does not| do not| cannot)? (?:places?|puts?|knows?|wants?|tries|try|decides?|sees?|thinks?|believes?"
         r"|understands?|cares?|rewards?|punish(?:es)?|accepts?|refuses?|chooses?|prefers?|likes?|ablates?|takes? (?:more |less )?risk)\b",
     "results: give the count, not 'a couple' or 'a few'": r"\ba (?:couple|handful) of\b|\ba few\b",
@@ -175,7 +175,7 @@ def long_noun_phrase_hints(s):
             out.append(f"a clause used as a noun ('{w[i]} {w[i + 1]} ...')")
             break
     # (b) a long subject: skip a leading phrase that ends in a comma, then count words before the main verb. A verb
-    # inside a relative clause ("the mass that each density places ...") does not end the subject.
+    # inside a relative clause ("the force that each motor applies ...") does not end the subject.
     start = 0
     if low and (low[0] in _INTRO or low[0].endswith("ing")) and "," in low[:30]:
         start = low.index(",") + 1

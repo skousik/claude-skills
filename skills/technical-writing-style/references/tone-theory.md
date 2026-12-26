@@ -1,7 +1,7 @@
 # Tone profile: theory papers
 
 Use this profile when the paper's argument rests on a formulation, guarantee, or analysis, and the experiments validate it (safety filters, reachability, game-theoretic planning, certificates, identifiability, convergence).
-The prose voice is the author's own, described in *The voice* in SKILL.md. The section templates below come from papers by Fisac, Fridovich-Keil, Bansal, and Pavone and from the ICRA 2024–26 award finalists; the numeric bands are set so that the author's own pre-2023 papers (five papers, about 22,700 words) raise few flags.
+The prose voice is the author's own, described in *The voice* in SKILL.md. The section templates below come from well-regarded papers in the area and from recent conference award finalists; the numeric bands are set so that the author's own pre-2023 papers (five papers, about 22,700 words) raise few flags.
 The templates below are sentence *shapes*; do not reuse their wording verbatim.
 
 ## Targets
@@ -75,7 +75,7 @@ Either form is fine:
 ## Section architecture
 
 - Headings name the result or the object, not the paper's role.
-  Prefer "Identifiability from Observations" or "Coupled Reduction-Error Certificates" over "Method" or "Proposed Approach".
+  Prefer "Convergence Under Bounded Noise" or "Error Bounds for Reduced Models" over "Method" or "Proposed Approach".
 - Typical order: Introduction; Related Work (or Preliminaries and Related Work); Problem Formulation; one section per result; Algorithm or Implementation; Experiments; Limitations; Conclusion.
 
 ## Around each theorem

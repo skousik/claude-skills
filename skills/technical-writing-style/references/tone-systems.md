@@ -1,7 +1,7 @@
 # Tone profile: systems papers
 
 Use this profile when the paper's argument rests on a working method, system, dataset, or study evaluated empirically (robot learning, VLA deployment, manipulation pipelines, teleoperation, planners judged by experiments).
-The prose voice is the author's own, described in *The voice* in SKILL.md. The section templates below come from papers by Bajcsy, Bansal, Sinha, Xu, Shi, Garg, and Pavone and from the ICRA 2024–26 award finalists; the numeric bands are set so that the author's own pre-2023 papers (five papers, about 22,700 words) raise few flags.
+The prose voice is the author's own, described in *The voice* in SKILL.md. The section templates below come from well-regarded papers in the area and from recent conference award finalists; the numeric bands are set so that the author's own pre-2023 papers (five papers, about 22,700 words) raise few flags.
 The templates below are sentence *shapes*; do not reuse their wording verbatim.
 
 ## Targets
@@ -72,7 +72,7 @@ Use either a **Contributions.** (or **Statement of Contributions.**) paragraph w
 
 ## Section architecture
 
-- Headings may state findings when the section establishes one claim: "[Name] Matches Continuous Action Heads with Discrete Tokens", "Success Rate Misses [effect]".
+- Headings may state findings when the section establishes one claim: "[Name] Matches [Baseline] with Half the Data", "Success Rate Misses [effect]".
   Keep plain headings ("Experimental Setup") for sections that only describe.
 - Typical order: Introduction; Related Work; Problem Formulation; Method; Experiments (questions, then setup, then one subsection per question); Limitations; Conclusion.
 
