@@ -32,7 +32,7 @@ Run only as many steps as the figure and the claim need.
 
 **Panel labels.** Put the labels ((a), (b), …) on one baseline, all aligned the same way (`figstyle.panel_titles`). Never let per-axes titles float at different heights.
 
-**Labels on the data.** Label curves directly at their right-hand ends, or beside a marker, instead of with text floating in the middle of the plot. Keep text in ink colors (black or dark grey), never in the series color.
+**Labels on the data.** Label curves directly at their right-hand ends, or beside a marker, instead of with text floating in the middle of the plot. Keep text in ink colors (black or dark grey), never in the series color (proposals are an exception, see *Figures in proposals*).
 
 **Legends.** By default, include a legend in a plot, especially a plot derived from data.
 After drawing it, assess whether the legend makes the plot look cluttered; if it does, ask the user whether they want the legend or not, instead of removing it silently.
@@ -121,6 +121,17 @@ This matters especially in theory papers, whose method sections otherwise have n
 
 In IEEE two-column format, the usual front figure is one column wide and sits at the top of the second column on page one, beside the abstract, not above it in the first column. `\suppressfloats[t]` before the figure at the start of the introduction achieves this.
 A two-column teaser figure is also welcome when the content suits it. It goes between the title and authors and the text, above both the abstract and the introduction.
+
+## Figures in proposals
+
+Proposal pages are few and reviewers skim, so these figures are denser than paper figures, and each should make its point without the text.
+Every other rule here still applies, including Times text; the exceptions are:
+
+- **Shape:** use a short strip across the full text width (about 1.3 to 2 in. tall), or a figure of about half the width with text wrapped around it. A tall figure with empty areas costs page space that the text needs.
+- **Density:** let panels almost touch, put time stamps and method names inside the panels, and crop each scene to where something happens. Where it stays readable, draw all methods over one scene instead of giving each method its own row.
+- **Colored labels on the data:** a label may take the color of the object it names, so that a reader can skip the legend. Check that it is readable at the printed size.
+- **Verdicts:** short remarks on the data ("too conservative", a check mark or a cross for each criterion) are welcome, if the numbers behind them are in the figure, the caption, or the text.
+- **Captions:** they may be longer than in a paper, since some reviewers read only the figures. State the takeaway, and what is still missing if the figure shows preliminary work.
 
 ## Renders, timelapses, and photos
 
