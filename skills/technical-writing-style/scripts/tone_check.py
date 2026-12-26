@@ -80,6 +80,7 @@ AI_PATTERNS = {
     "5 formula sentence": r"\bH\d+ (?:therefore |thus )?holds\b|\bThese results support H\d|\bfor a practitioner\b"
                        r"|\b(?:is|are|was|were) the (?:\w+ ){0,2}?\w+ that (?:the|a|an|its|their|each|every|our|we|it|they|this|these|one)\b",
     "6 rhetorical balance": r"\bnot only\b.{0,80}\bbut also\b|\bwhich is what\b.{0,80}\bwhich is what\b",
+    "6 sentence ends on a negated foil (', not Y.'): state the positive claim": r"(?-i:,\s+not\b[^,;:]{1,45}\.$)",
     "7 announcing": r"\b(it is worth (noting|mentioning)|it is important to (note|emphasize|highlight))\b",
     "8 stacked hedge": r"\b(may|might|could|can) (potentially|possibly|perhaps|conceivably)\b",
     "9 metaphorical verb for an operation (survive; gauge for a check; charge/absorb)":
@@ -96,6 +97,11 @@ AI_PATTERNS = {
                             r"|has been (widely|extensively) (studied|explored))\b",
     "9 mental verb for a system (say what it takes in and outputs)":
         r"\b(?:module|model|arm|robot|planner|policy|network|VLM|LLM|controller|pipeline)s?\s+(?:understand|interpret|know|think|realiz|believ)(?:s|es|ed|ing)?\b",
+    "13 staged reveal ('What ... is', 'The new fact is that'): start with the real subject and verb":
+        r"(?-i:^What\b(?![^?]*\?)[^.;:]{0,90}\b(?:is|are|was|were)\b)"
+        r"|\bwhat (?:\w+ ){1,5}(?:is|are|was|were) (?:a|an|the|that|to|robots?|\w+s)\b(?![^?]*\?)"
+        r"|(?-i:(?:^|[.;] )The (?:[a-z-]+ ){1,3}(?:is|was)(?: that| when|:))"
+        r"|\bshows? what comes next\b",
     "11 author name as subject (fine for the closest work or before cutting for length)": r"(?-i:\b[A-Z][a-z]+(?: et al\.| and [A-Z][a-z]+)?\s*\[CITE\]\s+(?:propos|present|introduc|show|develop|extend|stud|consider|use)\w*)",
 }
 # A definition, assumption, or result block should be followed at once by a one-sentence gloss ("In other words, ...").
@@ -331,6 +337,11 @@ def main():
         for name, pat in AI_PATTERNS.items():
             if re.search(pat, s, re.I) and not (name.startswith("11 vague") and "[CITE]" in s):
                 ai_hits.append((name, s))
+    # 14: a short last sentence of a paragraph; fine when it lands a result or a limitation
+    for para in text.split("\n\n"):
+        ps = [x.strip() for x in SENT_SPLIT.split(para.strip()) if len(x.split()) >= 3]
+        if len(ps) >= 3 and not para.startswith("ITEM") and len(ps[-1].split()) <= 10:
+            ai_hits.append(("14 short closer (keep it if it states a result or a limitation)", ps[-1]))
     # 17: header levels, \\paragraph directly under a \\section that has no \\subsection
     full = re.sub(r"(?<!\\)%.*", "", inline(main_tex, root))
     for chunk in re.split(r"\\section\*?\s*(?:\[[^\]]*\])?\s*\{", full)[1:]:
@@ -367,6 +378,14 @@ def main():
     for name, s in ai_hits[:80]:
         flat = re.sub(r"\s+", " ", s)[:180]
         print(f"  [{name}] {flat}")
+    # several patterns are tells by frequency, so end with a tally
+    tally = {}
+    for name, _ in ai_hits:
+        tally[name] = tally.get(name, 0) + 1
+    if tally:
+        print("\nHints by pattern (one is ordinary English; several of one kind are a habit):")
+        for name, n in sorted(tally.items(), key=lambda kv: -kv[1]):
+            print(f"  {n:3d}  {name.split(':')[0][:90]}")
 
 
 if __name__ == "__main__":
