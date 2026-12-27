@@ -171,6 +171,11 @@ In short:
 1. **Coarse outline,** in chat: the call's sections, and the one or two ideas that each carries. Ask what to move, cut, or add.
 2. **Paragraph-by-paragraph outline,** in the document: one claim per paragraph, with fragments under it. Mark placeholders and anything you added, and point those out when you ask for approval.
 
+Format the paragraph outline so the author can read and edit it quickly:
+- **Numbered levels.** Use an enumerated outline with three levels: a top-level entry for the claim of each paragraph, second-level entries for the thoughts or steps under it, and third-level entries for details. In LaTeX, use the `outlines` package (`\begin{outline}[enumerate]`, with `\1`, `\2`, and `\3`). Reading only the top-level entries should give the argument.
+- **A blank line between entries.** Separate every entry, at every level, from the next one with a blank line in the source, and put comments on their own lines in the same way. Keep a displayed equation directly under the entry that introduces it.
+- Keep these levels and this spacing when you edit an outline that already has them.
+
 For a technical research proposal, the outline of each objective should also have:
 
 - **An opening question and key idea in plain words,** before the formal problem statement.
@@ -203,6 +208,7 @@ Use the `figure-making` skill if it is installed, and follow its section on prop
 - **Do not compress the first draft.** Give each idea its own sentence, with the person or method that acts as its subject, even if the draft runs long; a reviewer reads once, at speed. Sentences squeezed to save space are hard to read and hard to cut, whereas a loose draft is cut by removing whole points. The style skill describes this under *One idea per sentence, with room around it*.
 - **A short summary for early feedback can come last.** If the author wants to send one page to program staff, it is often easier to write most of the narrative first and then distill it. The author sends it.
 - **A proposal may be looser than a paper.** A proposal conveys ideas and plans at a higher level than a paper does, often to reviewers outside the subfield. Where the style skill prefers the field's term or a precise technical verb, a proposal may use a plainer or more vivid word, a concrete example, or an everyday comparison, as long as the claim stays accurate. Keep the precise terms for the technical parts of the research plan, where a reviewer checks the method.
+- **Display only the most important math.** Give a line of its own only to the few objects and results that the proposal rests on, such as the central definition, the problem statement, and the main result to prove. Write everything else as inline math inside its sentence. A reviewer then sees at a glance what matters, and the page is not spent on supporting formulas. Apply the same rule in the paragraph outline, so the author can see which equations will be displayed.
 - **Say what is novel, and be accurate about it.** Reviewers look for novelty, so use the word as often as it is true; the style skill's limit on "novel", and its script's flag for it, do not apply to proposals. Each time, make clear what is new and compared to what, and check it against the literature.
 - Do the style skill's tells pass before handing the draft back.
 - List the sentences the author should check first: strong claims, wording you changed, and facts you could not verify.
