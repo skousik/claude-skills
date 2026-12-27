@@ -1,6 +1,6 @@
 ---
 name: figure-making
-description: House rules for making and revising figures in technical papers and documents (robotics, control, ML, applied math). Covers layout and composition (left-to-right panels, timestep panels plus a summary plot, equal panel heights, panel labels on one baseline, tight crops, direct labels at curve ends, a mock-up of the whole figure first, whole-versus-part feedback), drawn scenes and illustrations (one reserved style for the figure's subject, outlines, people drawn from rounded shapes instead of stick figures, recurring characters, plausible poses, relative scale, semi-transparent overlay regions, ends of bands and arrows), TikZ drawings, size and fonts (final printed width, the paper's font family such as Times New Roman for IEEE, embedded fonts), figure captions, figures for key constructions, front figures, simulation renders and timelapses, photos and video frames under double-blind review, and provenance from scripts. Includes a matplotlib style helper (scripts/figstyle.py). Use this skill whenever you create, edit, restyle, or review any figure, plot, render, timelapse, diagram, illustration, TikZ drawing, or figure caption for a paper, proposal, report, or slide, even if the user only says "make a plot of this", "fix the whitespace", or "the labels look off". For the choice of chart form and color palette validation, also use the dataviz skill.
+description: House rules for making and revising figures in technical papers and documents (robotics, control, ML, applied math). Covers layout and composition (left-to-right panels, timestep panels plus a summary plot, equal panel heights, panel labels on one baseline, tight crops, direct labels at curve ends, leader lines, short parallel wording for titles and labels, grouped panels, a mock-up of the whole figure first, whole-versus-part feedback), schematics of mathematical objects (conserved quantities, varied instances, samples that follow a density, surfaces in oblique view, a flow over time in one panel), drawn scenes and illustrations (one reserved style for the figure's subject, outlines, people drawn from rounded shapes instead of stick figures, recurring characters, plausible poses, relative scale, semi-transparent overlay regions, ends of bands and arrows), TikZ drawings, size and fonts (final printed width, the paper's font family such as Times New Roman for IEEE, embedded fonts), figure captions, figures for key constructions, front figures, simulation renders and timelapses, photos and video frames under double-blind review, and provenance from scripts. Includes a matplotlib style helper (scripts/figstyle.py). Use this skill whenever you create, edit, restyle, or review any figure, plot, render, timelapse, diagram, illustration, TikZ drawing, or figure caption for a paper, proposal, report, or slide, even if the user only says "make a plot of this", "fix the whitespace", or "the labels look off". For the choice of chart form and color palette validation, also use the dataviz skill.
 ---
 
 # Figure Making
@@ -13,7 +13,7 @@ For the chart form and for validating a color palette, also follow the `dataviz`
 
 1. **Read the paper's format.** Find the document class, the column and text widths, the body and caption font family and size, and whether review is double-blind. IEEE two-column: column width about 3.5 in, text width about 7.16 in, Times body text, 8 pt captions.
 2. **Find the claim.** Name the one point a reader should take from the figure, and the text that will cite it. A figure with no claim in the text is cut or moved to the appendix.
-3. **Use a script.** Every figure comes from a script in the repository, which writes to a gitignored output folder. Leave a LaTeX comment next to `\includegraphics` naming the script and the commit, so numbers in the caption and text can be traced back.
+3. **Use a script.** Every figure comes from a script in the repository, which writes to a gitignored output folder. Leave a LaTeX comment next to `\includegraphics` naming the script and the commit, so numbers in the caption and text can be traced back. When one script draws several figures with random elements, give each figure its own seeded random stream, so a change to one figure does not move the random elements of another.
 4. **Mock-up first.** For a figure with several panels, compose a rough version of the whole figure at its printed size before refining any single panel. The mock-up shows whether the medium works (line drawing, render, photo) and whether the panels read together, which a polished panel on its own does not.
 5. **Whole or part.** Before revising a figure, ask the user whether they prefer to give feedback on the whole figure first or on its parts (a panel, a subfigure, a callout, a zoom-in box). Then follow the order they choose.
 
@@ -34,6 +34,17 @@ Run only as many steps as the figure and the claim need.
 
 **Labels on the data.** Label curves directly at their right-hand ends, or beside a marker, instead of with text floating in the middle of the plot. Keep text in ink colors (black or dark grey), never in the series color (proposals are an exception, see *Figures in proposals*).
 
+**Leader lines.** When a label cannot sit beside what it names, join the two with a thin leader line.
+- Slant every leader; a leader that is exactly vertical or horizontal reads as an axis, a tick, or an edge of the drawing.
+- Leave a small gap between the leader and its word, and another between the leader and the outline it points to. A leader that touches either one looks messy.
+- The exception is a leader to something inside a shape (a point, a mark): it crosses the shape's outline and stops just short of its target, which shows that it names the thing inside and not the shape.
+- When one label names a class of small things, such as the points in a scatter, fan two or three leaders from the label to different members.
+
+**Words in a figure.** Write panel and box titles as very short noun phrases ("Error Bounds", "Filter Design"), not as verb phrases or clauses ("how much the estimate can miss").
+Give sibling labels the same grammatical form, so a row of sub-panel labels reads as one list.
+Drop a prefix or abbreviation that distinguishes nothing in this document.
+Keep two neighboring labels far enough apart that they do not read as one phrase; it is not enough that they do not overlap.
+
 **Legends.** By default, include a legend in a plot, especially a plot derived from data.
 After drawing it, assess whether the legend makes the plot look cluttered; if it does, ask the user whether they want the legend or not, instead of removing it silently.
 
@@ -41,9 +52,18 @@ After drawing it, assess whether the legend makes the plot look cluttered; if it
 Separate panels with thin light-grey rules where adjacent panels could be read as one.
 Drop a plot whose curves coincide and carry no information; report it in a sentence or a table instead.
 
+**Sketch plots.** A schematic curve inside a diagram still needs axes with a word on each, or the reader cannot tell what the curve measures.
+If it compares two curves, give it a small legend made of line samples with text in ink color.
+
 **Consistency.** Use one color per object across the whole paper (the same blue for the same set in every figure), and keep method figures in the same visual conventions (colors, symbols) as result figures.
 Within a figure, when every panel shows the same kind of object (a certified set, a prediction, an error region), reserve one color and one line style for that object, and use them for nothing else in the figure.
 A reader can then find the figure's subject in each panel at a glance.
+A color can also stand for a concept that recurs (one color for every kind of error, another for every guarantee) or for a group of panels (one per objective or per method); once assigned, it keeps that meaning in every figure of the document.
+Similarly, when two figures show the same kind of object, draw it with the same marks in both (the same dots for samples, the same outline for a set), so the figures read as one system.
+
+**Grouped panels.** When panels fall into groups (one group per objective, per method, or per stage), put each group in a box tinted with the group's color, and give the panels inside it white backgrounds, so the drawings stay readable and the tint still marks the group.
+When every group has the same rows, name each row once, in rotated text at the left edge of the figure.
+A statement that unifies all groups goes in a thin band across the top; a band costs less height than a wide brace.
 
 ## Drawn scenes and illustrations
 
@@ -76,6 +96,31 @@ A box that cuts across a curved surface, or a detail off to one side of its regi
 
 **Ends of bands and arrows.** When a band or tube connects two objects (a corridor between two bodies, a path between two places), run its ends behind those objects, so the reader does not see where it stops.
 Similarly, when an arrow ends at an object, let the tip of the arrowhead just touch the object, with no gap between them.
+
+## Schematics of mathematical objects
+
+These rules apply to drawings that explain a definition or a construction (a set, a density, a flow, an operation), as opposed to plots of data.
+
+**Shapes of the right kind.** Draw each object as the kind of object the math uses: a constraint set as a polytope or an ellipse if that is what the method computes with, not as a plain rectangle.
+Give a generic agent a mark for its heading, such as a small triangle inside a circle.
+
+**Conserved quantities.** A reader compares sizes across the steps of a schematic.
+If a quantity is constant in the math (the volume under a density, the number of samples, a total length), keep it constant in the drawing, unless its change is the point of the figure.
+Compute it in the script and set the drawn sizes from it; do not set them by eye.
+
+**Varied instances.** When the figure introduces a general object, vary the instances it shows (one symmetric, one skewed, one with two peaks; one convex, one not).
+If every instance looks like the same special case, the reader takes the special case for the definition.
+
+**Samples.** Dots that stand for samples of a density follow that density: draw them from it, or place them so that they gather where it is high.
+With only a few dots, use a low-discrepancy sequence or stratified draws, so that their clusters come from the density and not from chance.
+A schematic may bunch the dots more tightly than a true draw would, to make the shape readable.
+
+**Surfaces in oblique view.** Draw a surface over a region (a density on its support, a cost over a workspace) as one silhouette outline with a fill that fades toward the base.
+Stacked slices and tall side walls are hard to read at small size.
+Draw the region itself as an outline on the ground, and label the surface and the region separately.
+
+**A flow over time in one panel.** To show an object that changes continuously, draw the key time steps at full opacity and the steps between them as pale overlapping shapes, in a left-to-right sweep.
+Put a time axis with a tick under each key step, and name each operation in the interval between two ticks.
 
 ## TikZ drawings
 
@@ -132,6 +177,7 @@ Every other rule here still applies, including Times text; the exceptions are:
 - **Colored labels on the data:** a label may take the color of the object it names, so that a reader can skip the legend. Check that it is readable at the printed size.
 - **Verdicts:** short remarks on the data ("too conservative", a check mark or a cross for each criterion) are welcome, if the numbers behind them are in the figure, the caption, or the text.
 - **Captions:** they may be longer than in a paper, since some reviewers read only the figures. State the takeaway, and what is still missing if the figure shows preliminary work.
+- **Page budget:** on a page with a hard limit, every line of caption and every tenth of an inch of figure height displaces text. After changing a figure's size or caption, compile and check that the page still fits. While a figure file is not yet in the document, hold its place with an empty frame of the printed size, so the page layout is already correct.
 
 ## Renders, timelapses, and photos
 
@@ -151,7 +197,9 @@ Every other rule here still applies, including Times text; the exceptions are:
 
 After every change to a figure, render it at its printed size and look at the result before reporting the change or handing the figure over, since code that compiles can still draw the wrong thing. Check:
 - panels have equal heights and labels sit on one baseline;
-- no text collides or floats away from what it labels;
+- no text collides or floats away from what it labels, and no two labels read as one;
+- leader lines are slanted, with a gap at each end;
+- quantities that the math conserves look conserved;
 - margins are tight;
 - the font matches the paper;
 - colors are consistent with the other figures;
