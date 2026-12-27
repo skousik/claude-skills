@@ -18,6 +18,16 @@ Short sentences (under about 10 words) appear regularly, roughly one in eight, a
 Long sentences (over about 35 words) are the exception, roughly one in ten, and are kept for a concession with its reason, usually in the introduction or a discussion.
 A run of short declaratives reads as clipped, and a run of long compound sentences reads as heavy, so mix them.
 
+**One idea per sentence, with room around it.** Do not compress.
+Compressed prose packs several ideas into one sentence to save words, and the reader then has to read that sentence twice.
+Give each idea its own sentence, keep the person, method, or system that acts as the subject, and keep each action as a verb.
+Compressed: *Collision-free trajectory generation under sensing uncertainty requires obstacle position estimate error bounds.*
+Uncompressed: *The planner must generate trajectories that do not collide, even when its sensors are uncertain. To do so, it needs a bound on the error of each estimated obstacle position.*
+The second version is longer, but each of its sentences can be read once, at speed.
+A useful test is to imagine saying the sentence to a colleague at a whiteboard; a sentence that nobody would say aloud needs to be split or reordered.
+Uncompressed does not mean padded: every sentence still carries a claim, a reason, or a definition.
+Compression has its places, namely outline fragments, tables, captions, and a draft that must lose lines close to a deadline (*Cutting to a page limit*).
+
 **A claim, then its reason.** State the claim, and give the reason, consequence, or restatement in the next sentence.
 Typical openers are "In other words, …", "This means …", "This is because …", "To see why, …", and "For example, …".
 Within a sentence, attach a consequence with ", so", "; so,", or "since".
@@ -38,6 +48,8 @@ A system that literally acts keeps its active verb: a controller brakes or steer
 A system still does not get a mental verb: a module does not "interpret" a scene, an arm does not "understand" a task, and a planner does not "know" where an obstacle is. Say what it takes in and what it outputs ("the module maps the image to a list of object poses"); "infer", "predict", and "estimate" are fine when the sentence says what is inferred.
 An object or a concept takes a verb of relation, property, or change, or a plain passive: a cost *is defined on* the trajectory, a state *does not represent* contact forces, a model *is ill-suited to* discontinuous dynamics, and "the error can lie anywhere within the bound".
 A person's verb on such a subject is agentive, and reads as loose or machine-written: a distribution that "places" samples, a constraint that "lives in" the joint space, a state that "has no notion of" contact, a model that "struggles", or a representation that "lets us" build something.
+When a person, the method, or a system does something, make that doer the subject, and make an object or a concept the subject only when the sentence is about its properties or relations.
+Do not make an object the subject of someone else's action to save a clause: write "with a longer horizon, the planner no longer runs in real time", not "the longer horizon costs the planner its real-time rate".
 When the sentence is about a function, such as a cost or a reward, keep the function as its subject and say how it behaves ("the cost decreases as the robot approaches the goal"); "we reward …" is acceptable, but loses that the subject is the cost function.
 "Recent work turns to …" is fine, because "work" stands for its authors.
 
@@ -74,6 +86,8 @@ None is banned.
 Each is a sign that the prose has drifted from the voice above, so prefer the alternative unless the pattern helps the flow of ideas at that point.
 Do not contort a sentence to avoid one; a convoluted workaround is worse than the pattern.
 Several of them (5, 6, 13, and 14) are tells by frequency: one instance is ordinary English, while three on a page are a habit.
+Three others (9, 10, and 15) usually share one cause, which is compression: several ideas were packed into one sentence to save words.
+Fix the cause (*One idea per sentence, with room around it*), since fixing one of these symptoms alone often produces another.
 They can only be counted once the draft exists, so count them in the tells pass (*Drafting: outline before prose*).
 
 1. **Promotional and stock vocabulary.** "delve", "leverage", "utilize", "harness", "pivotal", "landscape", "seamless", "a testament to", "plays a crucial role"; openers such as "In the rapidly evolving field of …"; closers such as "paving the way for …". Use the plain word, or say what is computed, bounded, or measured.
@@ -90,6 +104,7 @@ They can only be counted once the draft exists, so count them in the tells pass 
 12. **Question or vague headers** ("Why Our Method?", "How It Works", "Cost") and **bullets inside an argument** that should flow as paragraphs. Name the object or the answer in the header; keep lists for contributions, hypotheses, and limitations.
 13. **Staged reveals.** A sentence that holds its point back behind a frame: a "what" clause in place of the subject or object ("What remains slow is the solver that …", "what the reader should expect is …", "The ablation also shows what matters: …"), or a noun that announces the point ("The key fact is that …", "The difference is that …", "The exception is when …"). Start with the real subject and verb ("The solver that … remains slow", "The data now support …", "A planner may still fail when …"). This holds for labels and headings too ("What the ablation shows"). An ordinary "The problem is that …" in narration, or one definition ("what we call a safe stop"), is fine.
 14. **Dramatic closers.** A short last sentence of a paragraph that is written to sound final, with a metaphor or a verdict in place of content ("The hardware had the last word.", "Closing that gap is the work ahead.", "We end where we began."). A short sentence should land a result or a limitation (*Rhythm*), so say what is missing or what follows ("We have not yet repeated this test on hardware."), or end the paragraph one sentence earlier.
+15. **Compressed word order.** A sentence rearranged to save words: an object or an abstraction as the subject of an action that a person or a system performs ("the longer horizon costs the planner its real-time rate"), an action turned into a noun ("tracking error reduction is achieved through gain scheduling", "after convergence threshold satisfaction"), or a stack of nouns used as one modifier ("obstacle position estimate error bounds"). Put the doer first and the action in a verb ("with a longer horizon, the planner no longer runs in real time", "the controller reduces the tracking error by scheduling its gains", "once the solver meets the convergence threshold"), and unpack a stack with prepositions ("bounds on the error of each estimated obstacle position"). An established term of the field ("model predictive control", "control barrier function") is a name, not a stack, and stays as it is.
 
 `scripts/tone_check.py` measures a draft against the voice (sentence rhythm, reason openers, chained connectives) lists sentences with these patterns as hints, and ends with a tally of hints by pattern, so a repeated pattern stands out. Every em-dash hit needs a rewrite; treat each other hit as worth a second look, not an automatic rewrite.
 
@@ -146,9 +161,11 @@ Always generate new text in three stages, for a paragraph, a section, or a whole
    - Write fragments plainly. Fragments are carried into the prose nearly verbatim, so an aphorism or a staged reveal in a fragment ("fast plans for slow robots") becomes one in the paper; check the fragments against *Patterns to steer away from* before asking for approval.
    - Get the author's approval of this outline before writing prose.
 3. **Prose.** Turn the approved outline fairly directly into prose: one paragraph per top-level item, in the same order, opening with a topic sentence that states its claim; the lower-level items become its sentences. Stay close to the outline, and do not add ideas that are not in it. Source notes may be consulted to understand an item or to borrow the author's phrasing. Keep the gist that the argument needs, and leave out incidental specifics (numbers, minor names, story details) unless the outline calls for them.
+   - **Do not compress a first draft.** A first draft has no length limit, so write it for a reader who reads once, at speed, and spend the words that this takes (*One idea per sentence, with room around it*). An outline fragment is compressed on purpose; when it becomes prose, expand it into one or more full sentences with a doer and a verb, and do not carry its word order over. Length comes out later, by removing whole points (*Cutting to a page limit*), not by squeezing sentences while they are being written.
 
 **Tells pass.** After stage 3, and before handing the prose back, reread it once for the patterns only, not for content.
-Read each sentence's subject and verb for agentive writing (*Who does what*), and count the frequency patterns (5, 6, 13, and 14 in *Patterns to steer away from*) in each section.
+Read each sentence's subject and verb for agentive writing (*Who does what*) and for compression (patterns 10 and 15 in *Patterns to steer away from*: a long noun phrase, an action turned into a noun, a stack of nouns, or an object as the subject of someone else's action).
+Count the frequency patterns (5, 6, 13, and 14) in each section.
 Run `scripts/tone_check.py` on a draft of any length for its tally of hints; its rates need about 1,500 words, but its hints do not.
 Rewrite the repeats, leave at most one of each kind per page where it helps the flow, and report what changed.
 This pass is cheap, so do it unasked. It does not replace a proofread (by the author, or with the `proofreading` skill), because a writer is poor at seeing their own habits.
@@ -371,6 +388,7 @@ Run this on any section or full draft before calling it done:
 - [ ] Experiments open with an explicit list of research questions (Q1, Q2, …) or hypotheses (H1, H2, …), marked as validations or experiments; shared setup over ~150 words has its own first subsection; each experiment has Hypothesis/Experiment Design/Results/Discussion and each validation Validation Question/Test Design/Results/Discussion subsubsections; completed vs. proposed is explicit; Results interpret tables instead of restating them; each Discussion opens with a practitioner's takeaway; code-level details (solver names, sample counts, time limits, timings) are left to the code.
 - [ ] No em-dashes. The discouraged patterns (*Patterns to steer away from*) appear only where they help the flow: no runs of clipped plain-word sentences, no chains of "; thus," and "Consequently,", no formula sentence repeated across a section, no metaphorical verbs for operations, no long noun phrases as subjects or objects, no author names as sentence subjects once the draft is cut for length (outside the most closely related work), no question or vague headers; also no result referred to as "it", no ambiguous "it", no ", and" joining unrelated thoughts, and no `\paragraph` directly under a `\section` without subsections.
 - [ ] The prose matches *The voice*: sentences average about 20 words with short ones mixed in; reasons follow claims in their own sentences ("In other words, …", "This means …", "This is because …"); every definition, assumption, and main result has a gloss right after it; the main contribution's objects have displayed equations; results give the number first and then the cause; each limitation or disclaimer is stated once.
+- [ ] No compressed sentences in the prose (outline fragments, tables, and captions may stay short): each sentence carries one idea, the doer is its subject, actions are verbs, and no subject or object is a long noun phrase or a stack of nouns.
 - [ ] Every citation of a book or long survey names its section, theorem, or equation, checked in a copy of the source; each cited sentence claims no more than its source states (`references/citation-audit.md`), and the paper's own constructions are not attributed to prior work.
 - [ ] The notation paragraph claims only conventions the paper keeps; the method uses generic reach-avoid language, with robot-specific wording only in the experiments (and the introduction if needed).
 - [ ] The abstract opens with the need, keeps the authors' key insight, covers the whole pipeline and the range of experiments, reads without coined compounds, and claims in the present tense only what is done.
