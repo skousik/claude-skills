@@ -27,6 +27,18 @@ You organize, ask, check, and draft.
 Say which phase you are in when it changes.
 The author can skip, repeat, or reorder phases.
 If they arrive with an outline or a draft, start at the phase that fits, and go back to the interview only for the gaps.
+
+**Audit an existing outline or draft before building on it.**
+When the author arrives with a long outline or draft whose story has since changed, do not revise it section by section.
+Audit it first, and report in a short list:
+
+- what still serves the current story, what no longer does, and what is missing;
+- where the same idea appears in several places, or under several names;
+- which parts have outgrown the others in length.
+
+Then choose the order of phases to suit, and say what order you propose.
+A common one is: audit, a short interview on the gaps and on what to cut, a one-page summary that the author rewrites or approves, a rewrite of the outline to match that summary (cuts first), and then prose.
+Keep the old version beside the new one until the author approves the new one, and ask before deleting anything.
 Match the effort to the proposal: a one-page proposal may need five questions, and a 15-page one may need several sessions.
 
 ## 1. Set up from the call
@@ -144,7 +156,7 @@ Before outlining, write down three things and get the author's agreement:
 Two more lines help in a research proposal:
 
 - **The key insight,** in a few words that the author would say out loud. Each objective should follow from it.
-- **What success means,** stated precisely enough to check, with numbers and a named baseline. Mark numbers that you made up as placeholders for the author to set.
+- **What success means,** stated precisely enough to check: the quantities that will be measured, and a named baseline. Leave out numeric targets unless the author sets them (see the success metrics under Outlines).
 
 Then argue against the least trusted assumption, as a skeptical reviewer would, and say what the proposal should do about it.
 This is the cheapest point to find out that the work answers the wrong question.
@@ -184,10 +196,10 @@ For a technical research proposal, the outline of each objective should also hav
 - **A testable hypothesis,** and what will be learned if it turns out to be false.
 - **Tasks ordered from simple to hard:** start each one from the simplest version that could work, and say what each step adds.
 - **Proved, demonstrated, and proposed work kept apart,** so that a reader never has to guess which is which. End each preliminary result with what it does not do yet, and name the objective that takes it up.
-- **Success criteria** with numbers and named baselines.
+- **Success metrics that say what will be measured,** tied to the hypothesis, with named baselines, the number of trials, and test systems ordered from simple to hard (for example, "since the goal of this objective is X, we will measure A, B, and C over hundreds of trials"). What is measured matters more to a reviewer than how much each metric is expected to improve. Do not invent numeric thresholds; include a target only when the author supplies it or the call asks for one. Pair any metric that can be made to look good at a hidden cost with the metric that shows the cost.
 - **A fallback** for its most likely failure, and a way to start that does not wait for the other objectives.
 
-Give every objective the same parts in the same order (overview, background, tasks, success criteria, risks), with the largest share for the tasks, often about half.
+Give every objective the same parts in the same order (overview, background, tasks, success metrics, risks), with the largest share for the tasks, often about half.
 Compare the lengths of the objectives before writing prose, since one that has outgrown the others is easier to cut now.
 
 Keep the scope narrow.
