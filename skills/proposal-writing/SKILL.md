@@ -209,6 +209,8 @@ Rank the parts of each objective (core, second, extension), so that cuts are eas
 Settle schedules, budgets, and figures here, since they are easier to change before prose surrounds them.
 Check that the numbers add up.
 Plan a concept figure for the first page, and at least one figure for each objective.
+Aim for a figure for every key concept, or one figure for several concepts that are closely related; a timeline counts as a figure.
+Never leave two consecutive pages without a figure: list the planned figures by page, and add or move one wherever two pages in a row have none.
 Use the `figure-making` skill if it is installed, and follow its section on proposals.
 
 ## 6. Prose
