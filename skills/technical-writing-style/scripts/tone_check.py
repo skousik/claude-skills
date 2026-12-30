@@ -398,13 +398,18 @@ def braced(s, i):
     return ""
 
 
-def abstract_text(main, root):
+def abstract_source(main, root):
+    """The LaTeX source of the abstract."""
     full = expand_names(inline(main, root))
     m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", full, re.S)
     if m:
-        return clean(m.group(1))
+        return m.group(1)
     m = re.search(r"\\abstract\s*(?=\{)", full)
-    return clean(braced(full, m.end())) if m else ""
+    return braced(full, m.end()) if m else ""
+
+
+def abstract_text(main, root):
+    return clean(abstract_source(main, root))
 
 
 def caption_texts(body):
@@ -500,7 +505,8 @@ def main():
         if len(ps) >= 3 and not para.startswith("ITEM") and len(ps[-1].split()) <= 10:
             ai_hits.append(("14 short closer (keep it if it states a result or a limitation)", ps[-1]))
     # 17: header levels, \\paragraph directly under a \\section that has no \\subsection
-    full = re.sub(r"(?<!\\)%.*", "", inline(main_tex, root))
+    # (a check of the whole document, so it is skipped when one section is chosen)
+    full = "" if a.section else re.sub(r"(?<!\\)%.*", "", inline(main_tex, root))
     for chunk in re.split(r"\\section\*?\s*(?:\[[^\]]*\])?\s*\{", full)[1:]:
         title = chunk.split("}", 1)[0]
         if "\\subsection" not in chunk and "\\paragraph" in chunk:
@@ -509,28 +515,36 @@ def main():
     books = set()
     for b in Path(root).rglob("*.bib"):
         books |= set(BOOK_ENTRY.findall(b.read_text(errors="ignore")))
-    for f in files:
-        src = [re.sub(r"(?<!\\)%.*", "", l) for l in f.read_text(errors="ignore").splitlines()]
+    # the checks of source lines read every file, or, when one section is chosen, only that section's source
+    # (its lines then have no file and line number, since the section may come from several files)
+    if a.section:
+        chosen = abstract_source(main_tex, root) if a.section == "abstract" else raw
+        sources = [(None, chosen.splitlines())]
+    else:
+        sources = [(f.name, f.read_text(errors="ignore").splitlines()) for f in files]
+    for fname, lines in sources:
+        def at(n):
+            return f"{fname}:{n}" if fname else a.section
+        src = [re.sub(r"(?<!\\)%.*", "", l) for l in lines]
         for i, line in enumerate(src):
             m = BLOCK_END.search(line)
             if m:
                 rest = line[m.end():].strip() or next((l for l in src[i + 1:i + 6] if l.strip()), "")
                 if not GLOSS_START.match(rest):
-                    ai_hits.append(("no gloss after a " + m.group(1), f"{f.name}:{i + 1}: next: {rest.strip()[:90]}"))
-        for i, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
-            line = re.sub(r"(?<!\\)%.*", "", line)
+                    ai_hits.append(("no gloss after a " + m.group(1), f"{at(i + 1)}: next: {rest.strip()[:90]}"))
+        for i, line in enumerate(src, 1):
             if EMDASH_IN_SOURCE.search(line):
-                ai_hits.append(("em-dash (rewrite)", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("em-dash (rewrite)", f"{at(i)}: {line.strip()}"))
             if UNICODE_IN_SOURCE.search(line):
-                ai_hits.append(("LaTeX unicode in source", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("LaTeX unicode in source", f"{at(i)}: {line.strip()}"))
             if QUESTION_HEADER.search(line) or VAGUE_HEADER.search(line):
-                ai_hits.append(("12 question or vague header", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("12 question or vague header", f"{at(i)}: {line.strip()}"))
             if UNNUMBERED_DISPLAY.search(line):
-                ai_hits.append(("LaTeX unnumbered display; use align", f"{f.name}:{i}: {line.strip()}"))
+                ai_hits.append(("LaTeX unnumbered display; use align", f"{at(i)}: {line.strip()}"))
             for opt, keys in CITE_CMD.findall(line):
                 whole = [k.strip() for k in keys.split(",") if k.strip() in books]
                 if whole and not opt:
-                    ai_hits.append(("whole-book citation; cite a section or theorem", f"{f.name}:{i}: {', '.join(whole)}"))
+                    ai_hits.append(("whole-book citation; cite a section or theorem", f"{at(i)}: {', '.join(whole)}"))
     print(f"\n{len(ai_hits)} hint(s) (see \"Patterns to steer away from\" and \"The voice\" in SKILL.md; only em-dashes must be rewritten).")
     for name, s in ai_hits[:80]:
         flat = re.sub(r"\s+", " ", s)[:180]
