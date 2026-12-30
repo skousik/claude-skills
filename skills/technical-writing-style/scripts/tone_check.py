@@ -1,8 +1,10 @@
 """Measure a LaTeX draft's prose against the theory or systems tone profile.
 
-Usage: python3 tone_check.py <main.tex | paper_dir> [--profile theory|systems] [--section intro|related|method|experiments|conclusion]
+Usage: python3 tone_check.py <main.tex | paper_dir> [--profile theory|systems] [--section abstract|intro|related|method|experiments|conclusion]
 
 Reads .tex files as text only; follows \\input/\\include; ignores the appendix.
+The metrics cover the body text. The abstract and the captions are read for hints only, and the abstract also gets
+its own line of sentence lengths; captions may be compressed, so patterns 3, 10, and 15 are not checked there.
 Rates are per 1,000 words of prose (about one page of a two-column IEEE paper).
 Rates on fewer than ~1,500 words are noisy; treat a single flag on a short excerpt as a hint, not a verdict.
 """
@@ -213,6 +215,85 @@ def long_noun_phrase_hints(s):
     return out
 
 
+# Pattern 15 (hint): compressed word order. Without a parser, noun stacks are found with a list of common technical
+# nouns plus noun suffixes, so some stacks are missed; read each hit.
+_NOUNS = set("""acceleration action actuator algorithm angle arm base baseline body bound boundary budget camera capacity
+collision command computation confidence configuration constraint contact control controller convergence cost
+covariance coverage data dataset decision density detection deviation distance distribution disturbance drift dynamics
+encoder energy environment error estimate estimation estimator execution failure feature feedback filter force
+formulation frame friction function gain goal gradient grasp gravity gripper guarantee hand heading hold horizon image
+impedance inertia input iteration joint kinematics label latency layer lift limit link load loss map margin mass matrix
+measurement memory mesh model moment momentum motion motor network noise object objective observation obstacle offset
+optimization orientation output parameter path payload performance perturbation planner planning point policy pose
+position posture prediction pressure probability problem process query radius range rate ratio reference region
+representation residual resolution robot rollout safety sample satisfaction scene schedule sensing sensor set shape
+shoulder signal simulation skill solution solver space speed stability state step stiffness support surface system
+table target task temperature threshold time token tool torque tracking training trajectory transition trial
+uncertainty update validation value variable vector vehicle velocity violation weight workspace wrench wrist
+""".split())
+_NOUN_SUFFIX = re.compile(r"(?:tion|sion|ment|ness|ity|ance|ence)$")
+_NOT_NOUN = {"hence", "once", "since", "mention", "supplement"}
+_SINGULAR_S = {"dynamics", "kinematics", "mass", "loss", "stiffness", "physics"}
+# Names of the field, which count as one word (pattern 15: "a name, not a stack").
+_FIELD_TERMS = re.compile(
+    r"\b(?:model predictive control(?:lers?)?|control barrier functions?|control lyapunov functions?|signed distance (?:functions?|fields?)"
+    r"|state space models?|state estimation|motion planning|trajectory optimization|task space|state space|action space|configuration space"
+    r"|joint space|degrees? of freedom|center of mass|center of pressure|reinforcement learning|imitation learning"
+    r"|support polygon|time steps?|step size|ground truth|training data|optimal control|feedback control(?:lers?)?|force control(?:lers?)?"
+    r"|impedance control(?:lers?)?|position control(?:lers?)?|torque control(?:lers?)?|policy gradients?|collision avoidance"
+    r"|obstacle avoidance|safety filters?|loss functions?|cost functions?|value functions?|reward functions?)\b", re.I)
+_DONE = r"(?:achieved|performed|accomplished|attained|conducted|carried out|effected|realized|facilitated)"
+_NOMINAL = r"\w+(?:tion|sion|ment|ance|ence|ing)s?"
+_COMPRESSED = [
+    ("an action turned into a noun", re.compile(
+        rf"\b(?!(?:experiment|measurement)s?\b){_NOMINAL} (?:is|are|was|were|can be|may be|must be) (?:\w+ly )?{_DONE}\b", re.I)),
+    ("an action turned into a noun", re.compile(
+        rf"\b(?:perform|achieve|accomplish|conduct|carry out|effect)(?:s|es|ed|ing)? (?:the |an? )?(?:\w+ ){{0,2}}?"
+        r"(?:minimization|maximization|reduction|computation|calculation|evaluation|estimation|selection|satisfaction"
+        r"|avoidance|verification|adjustment|improvement) of\b", re.I)),
+    ("an object as the subject of someone else's action", re.compile(
+        r"\b(?:costs?|buys?|bought|robs?|robbed|spares?|spared|saves?|saved|earns?|earned) (?:the|a|an|our) (?:(?!(?:from|of|in|on|by|for|with|at|to|and|or|as|than) )[\w-]+ ){1,2}(?:its|their|the|a|an)\b", re.I)),
+]
+
+
+def _is_noun(tok, last):
+    """True if tok reads as a noun; an inner plural is more likely a verb ("the planner bounds torque")."""
+    if tok in _SINGULAR_S:
+        return True
+    if tok.endswith("s") and not tok.endswith("ss"):
+        if not last:
+            return False
+        tok = tok[:-1]
+    return tok in _NOUNS or (bool(_NOUN_SUFFIX.search(tok)) and tok not in _NOT_NOUN)
+
+
+def compressed_order_hints(s):
+    """Return reasons why sentence s may have compressed word order (pattern 15)."""
+    out = []
+    for name, pat in _COMPRESSED:
+        m = pat.search(s)
+        if m:
+            out.append(f"{name} ('{m.group(0)}')")
+    toks = re.findall(r"[A-Za-z][A-Za-z'-]*|\S", _FIELD_TERMS.sub("FIELDTERM", s))
+    i = 0
+    while i < len(toks):
+        j = i
+        while j < len(toks) and (toks[j] == "FIELDTERM" or _is_noun(toks[j].lower(), False)):
+            j += 1
+        # a final plural closes the stack, unless an article follows it, which makes it a verb ("the error bounds the ...")
+        if i < j < len(toks) and _is_noun(toks[j].lower(), True) \
+                and not (j + 1 < len(toks) and toks[j + 1].lower() in {"the", "a", "an", "its", "their", "our"}):
+            j += 1
+        run = toks[i:j]
+        # four nouns, or three that end in the noun of an action after a preposition ("after convergence threshold satisfaction")
+        action = len(run) == 3 and i > 0 and toks[i - 1].lower() in {"after", "before", "upon", "during", "by", "via", "through", "for"} \
+            and re.search(r"(?:tion|sion|ment|ance)$", run[-1].lower())
+        if len(run) >= 4 or action:
+            out.append("a stack of nouns ('" + " ".join(run).replace("FIELDTERM", "<term>") + "')")
+        i = max(j, i + 1)
+    return out
+
+
 def inline(path, root, depth=0):
     txt = re.sub(r"(?<!\\)%.*", "", path.read_text(errors="ignore"))
     if depth > 6:
@@ -263,8 +344,29 @@ def kind_of(title):
     return next((k for k, keys in SECTION_KINDS if any(x in t for x in keys)), "method")
 
 
-def body_text(main, root, section):
-    full = inline(main, root)
+def expand_names(s):
+    """Replace macros that stand for plain text, such as a method name, by that text.
+
+    clean() deletes unknown macros, which would remove the subject of "\\ourmethod computes ..." and join that sentence
+    to the one before it, since a sentence is only split before a capital letter.
+    """
+    names = {}
+    for m in re.finditer(r"\\(?:(?:re)?newcommand|providecommand|DeclareRobustCommand)\*?\s*\{?\s*\\([A-Za-z]+)\s*\}?\s*(?=\{)"
+                         r"|\\def\s*\\([A-Za-z]+)\s*(?=\{)", s):
+        text = re.sub(r"\\(?:text(?:sc|bf|it|tt|rm|sf|normal)?|emph|mbox|xspace|sc|bf|it|sf|tt)(?![A-Za-z])|[{}]", "", braced(s, m.end())).strip()
+        if re.fullmatch(r"[A-Za-z][\w .+-]*", text):
+            names[m.group(1) or m.group(2)] = text
+    if not names:
+        return s
+    # keep the definitions themselves; expand only uses in the document
+    start = max(s.find("\\begin{document}"), 0)
+    pat = re.compile(r"\\(" + "|".join(sorted(names, key=len, reverse=True)) + r")(?![A-Za-z])")
+    return s[:start] + pat.sub(lambda m: names[m.group(1)], s[start:])
+
+
+def raw_body(main, root, section):
+    """The LaTeX source of the body (or of one section kind), without the appendix and acknowledgments."""
+    full = expand_names(inline(main, root))
     m = re.search(r"\\begin\{document\}(.*?)(\\end\{document\}|$)", full, re.S)
     body = m.group(1) if m else full
     body = body[:re.search(r"\\appendix\b", body).start()] if re.search(r"\\appendix\b", body) else body
@@ -278,7 +380,36 @@ def body_text(main, root, section):
         if cur == section:
             parts.append(body[last:])
         body = "\n\n".join(parts)
-    return clean(body)
+    return body
+
+
+def body_text(main, root, section):
+    return clean(raw_body(main, root, section))
+
+
+def braced(s, i):
+    """The contents of the brace group that opens at s[i], with nested groups."""
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] in "{}" and (j == 0 or s[j - 1] != "\\"):
+            depth += 1 if s[j] == "{" else -1
+            if depth == 0:
+                return s[i + 1:j]
+    return ""
+
+
+def abstract_text(main, root):
+    full = expand_names(inline(main, root))
+    m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", full, re.S)
+    if m:
+        return clean(m.group(1))
+    m = re.search(r"\\abstract\s*(?=\{)", full)
+    return clean(braced(full, m.end())) if m else ""
+
+
+def caption_texts(body):
+    pat = r"\\caption(?:of\s*\{[^}]*\})?\*?\s*(?:\[[^\]]*\])?\s*(?=\{)"
+    return [clean(braced(body, m.end())) for m in re.finditer(pat, body)]
 
 
 def sentences(text):
@@ -304,14 +435,27 @@ def measure(text):
     return m, sents
 
 
+def sentence_hints(s, skip=()):
+    """Return the names of the patterns that sentence s shows, without the pattern numbers in skip."""
+    names = ["10 long noun phrase: " + r for r in long_noun_phrase_hints(s)]
+    names += ["15 compressed word order: " + r for r in compressed_order_hints(s)]
+    names += [n for n, pat in AI_PATTERNS.items()
+              if re.search(pat, s, re.I) and not (n.startswith("11 vague") and "[CITE]" in s)]
+    return [n for n in names if n.split()[0] not in skip]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("target")
     ap.add_argument("--profile", choices=["theory", "systems"], default="systems")
-    ap.add_argument("--section", choices=[k for k, _ in SECTION_KINDS] + ["method"])
+    ap.add_argument("--section", choices=["abstract"] + [k for k, _ in SECTION_KINDS] + ["method"])
     a = ap.parse_args()
     main_tex, root = find_main(Path(a.target))
-    text = body_text(main_tex, root, a.section)
+    # the abstract and the captions are read for hints only, so that the metrics stay comparable with their bands
+    abstract = abstract_text(main_tex, root) if a.section in (None, "abstract") else ""
+    raw = "" if a.section == "abstract" else raw_body(main_tex, root, a.section)
+    text = abstract if a.section == "abstract" else clean(raw)
+    captions = caption_texts(raw)
     m, sents = measure(text)
     print(f"{main_tex}  profile={a.profile}  section={a.section or 'all'}  words={m['words']}")
     if m["words"] < 1500:
@@ -325,18 +469,31 @@ def main():
         rng = f"≥ {lo}" if hi is None else (f"≤ {hi}" if lo is None else f"{lo}–{hi}")
         print(f"{LABELS[k]:48s} {v:7.2f}   {rng:10s} {'<-- check' if off else ''}")
     print(f"\n{flagged} metric(s) outside the profile band.")
+    extra = [("abstract", s) for s in sentences(abstract)] if a.section is None else []
+    if extra:
+        lens = [len(s.split()) for _, s in extra]
+        print(f"abstract (not in the metrics): {sum(lens)} words, {len(lens)} sentences, mean {st.mean(lens):.1f} words, "
+              f"{sum(l > 35 for l in lens)} over 35 words.")
+    # name the sentences behind a high share of long ones: they usually pack several ideas into one (SKILL.md, The voice)
+    too_long = [("", s) for s in sents] if m["pct_sent_gt35"] > TARGETS[a.profile]["pct_sent_gt35"][1] else []
+    too_long = sorted([(w, s) for w, s in too_long + extra if len(s.split()) > 35], key=lambda ws: -len(ws[1].split()))
+    if too_long:
+        print("\nLongest sentences (one idea per sentence; counts include a display equation's lead-in and its 'where'):")
+        for where, s in too_long[:10]:
+            print(f"  - {len(s.split())} words: {'(' + where + ') ' if where else ''}" + re.sub(r"\s+", " ", s)[:180])
+    extra += [("caption", s) for c in captions for s in sentences(c)]
     hits = [s for s in sents if re.search(FLAG_WORDS, s, re.I)]
+    hits += [f"({where}) {s}" for where, s in extra if re.search(FLAG_WORDS, s, re.I)]
     if hits:
         print("\nSentences with words the profile discourages:")
         for s in hits[:15]:
             print("  -", re.sub(r"\s+", " ", s)[:200])
     ai_hits = []
     for s in sents:
-        for reason in long_noun_phrase_hints(s):
-            ai_hits.append(("10 long noun phrase: " + reason, s))
-        for name, pat in AI_PATTERNS.items():
-            if re.search(pat, s, re.I) and not (name.startswith("11 vague") and "[CITE]" in s):
-                ai_hits.append((name, s))
+        ai_hits += [(name, s) for name in sentence_hints(s)]
+    for where, s in extra:
+        skip = {"3", "10", "15"} if where == "caption" else ()  # captions may stay compressed (SKILL.md, The voice)
+        ai_hits += [(name, f"({where}) {s}") for name in sentence_hints(s, skip)]
     # 14: a short last sentence of a paragraph; fine when it lands a result or a limitation
     for para in text.split("\n\n"):
         ps = [x.strip() for x in SENT_SPLIT.split(para.strip()) if len(x.split()) >= 3]
@@ -381,11 +538,12 @@ def main():
     # several patterns are tells by frequency, so end with a tally
     tally = {}
     for name, _ in ai_hits:
-        tally[name] = tally.get(name, 0) + 1
+        key = name.split(":")[0]  # the part after the colon can differ per sentence
+        tally[key] = tally.get(key, 0) + 1
     if tally:
         print("\nHints by pattern (one is ordinary English; several of one kind are a habit):")
         for name, n in sorted(tally.items(), key=lambda kv: -kv[1]):
-            print(f"  {n:3d}  {name.split(':')[0][:90]}")
+            print(f"  {n:3d}  {name[:90]}")
 
 
 if __name__ == "__main__":
